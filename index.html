@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyle's Smiles | Dr. Lyle Smith, DMD</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-warm: #FAF9F6;
+      --sage-900: #1F352E;
+      --sage-800: #2C4A40;
+      --sage-600: #4A7365;
+      --sage-100: #EBF1EE;
+      --gold-600: #B48A3E;
+      --gold-100: #F8F1E3;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-warm);
+      color: #1E2523;
+      overflow-x: hidden;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .view-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .award-pill {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .award-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(31, 53, 46, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand -->
+        <a href="#home" data-nav="home" class="flex items-center gap-2.5 group">
+          <!-- Original Tooth Crown Logo SVG (swap with <img src="images/tooth-crown-logo.png" alt="Lyle's Smiles logo" class="w-10 h-10 object-contain"> in Antigravity) -->
+          <div class="w-10 h-10 rounded-xl bg-white border border-stone-200/90 flex items-center justify-center shadow-xs group-hover:border-[#B48A3E] transition-colors p-1">
+            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lyle's Smiles tooth crown logo">
+              <!-- Stylized Molar Tooth -->
+              <path d="M18 22C13 22 10 27 11 33C12 39 15 44 16 51C16.8 56 19.5 58 22 57C24.5 56 26.5 49 29 49C31.5 49 33.5 56 36 57C38.5 58 41.2 56 42 51C43 44 46 39 47 33C48 27 45 22 40 22C36 22 33 24.5 29 24.5C25 24.5 22 22 18 22Z" fill="#FFFFFF" stroke="#1E2523" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 29.5C24.5 31.2 33.5 31.2 37 29.5" stroke="#1E2523" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Tilted Five-Pointed Gold Crown -->
+              <g transform="translate(32, 6) rotate(22)">
+                <path d="M2 16L0 6L6 10L11 3L16 10L22 6L20 16H2Z" fill="#C9A25B"/>
+                <rect x="2.5" y="17.5" width="17" height="3" rx="1.5" fill="#C9A25B"/>
+                <circle cx="0" cy="5.5" r="1.6" fill="#C9A25B"/>
+                <circle cx="11" cy="2.2" r="1.8" fill="#C9A25B"/>
+                <circle cx="22" cy="5.5" r="1.6" fill="#C9A25B"/>
+                <circle cx="8" cy="12.5" r="1.2" fill="#FFFFFF"/>
+                <circle cx="14" cy="12.5" r="1.2" fill="#FFFFFF"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif-display text-xl font-semibold tracking-tight text-[#1F352E] block leading-none">Lyle's Smiles</span>
+            <span class="text-[11px] uppercase tracking-widest text-stone-500 font-medium">Dr. Lyle Smith, DMD</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+          <a href="#home" data-nav="home" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-colors">Home</a>
+          <a href="#about" data-nav="about" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-colors">About</a>
+          <a href="#toothtorials" data-nav="toothtorials" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-colors">Toothtorials</a>
+          <a href="#blog" data-nav="blog" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-colors">Blog</a>
+        </nav>
+
+        <!-- Social & Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <button type="button" data-social="instagram" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-stone-700 bg-white border border-stone-200 hover:border-[#4A7365] hover:text-[#1F352E] transition-colors">
+            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+            <span>Instagram</span>
+          </button>
+          <button type="button" data-social="tiktok" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-stone-700 bg-white border border-stone-200 hover:border-[#4A7365] hover:text-[#1F352E] transition-colors">
+            <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+            <span>TikTok</span>
+          </button>
+          <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-200/60" aria-label="Toggle Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-stone-200/70 space-y-1">
+        <a href="#home" data-nav="home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">Home</a>
+        <a href="#about" data-nav="about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">About</a>
+        <a href="#toothtorials" data-nav="toothtorials" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">Toothtorials</a>
+        <a href="#blog" data-nav="blog" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">Blog</a>
+        <div class="flex gap-2 pt-2 px-3">
+          <button type="button" data-social="instagram" class="flex-1 inline-flex justify-center items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-stone-700 bg-white border border-stone-200">
+            <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram
+          </button>
+          <button type="button" data-social="tiktok" class="flex-1 inline-flex justify-center items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-stone-700 bg-white border border-stone-200">
+            <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> TikTok
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view-section active">
+      <!-- Hero -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF1EE] text-[#1F352E] text-xs font-semibold tracking-wide">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-[#B48A3E]"></i>
+              <span>Boston Magazine Top Dentist 2018–2026 &bull; Castle Connolly Top Dentist</span>
+            </div>
+            <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold text-[#1F352E] leading-[1.12] tracking-tight">
+              Keep your smile <span class="italic text-[#4A7365]">bright!</span>
+            </h1>
+            <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl">
+              Modern, conservative dentistry with a personal touch—plus bite-sized dental education, real-talk Toothtorials, and practical guides to help you care for your smile every day.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#toothtorials" data-nav="toothtorials" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1F352E] text-white text-sm font-medium hover:bg-[#2C4A40] transition-colors shadow-sm">
+                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                Watch Toothtorials
+              </a>
+              <a href="#blog" data-nav="blog" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1F352E] border border-stone-300 text-sm font-medium hover:border-[#1F352E] transition-colors">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                Read the Blog
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-xl border border-stone-200/80 bg-white">
+              <img
+                src="images/hero-studio.jpg"
+                alt="Modern sunlit dental studio"
+                class="w-full h-auto object-cover aspect-[16/10]"
+              />
+              <div class="absolute bottom-4 left-4 right-4 bg-white/92 backdrop-blur-md rounded-2xl p-4 shadow-md border border-white/60 flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-[#4A7365]">Greater Boston Suburbs</p>
+                  <p class="text-sm font-semibold text-[#1F352E]">Comprehensive &amp; Conservative Dentistry</p>
+                </div>
+                <a href="#about" data-nav="about" class="shrink-0 text-xs font-semibold text-[#1F352E] bg-[#EBF1EE] hover:bg-[#dce7e1] px-3.5 py-2 rounded-full transition-colors">
+                  Meet Dr. Lyle &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Honors & Recognition Banner (2018-2026 + Castle Connolly) -->
+      <div class="bg-white border-y border-stone-200/80 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-[#B48A3E]">Honors &amp; Recognition</p>
+              <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] mt-1">9 Consecutive Years of Excellence</h2>
+            </div>
+            <p class="text-xs text-stone-500 max-w-sm">
+              Recognized peer-nominated honors. Ready to swap in official licensed PNGs from your award emails anytime in Antigravity.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-4">
+            <!-- Castle Connolly Featured Crest -->
+            <div class="md:col-span-5 award-pill rounded-2xl bg-gradient-to-br from-[#1F352E] to-[#2C4A40] text-white p-6 flex items-center gap-5 shadow-sm">
+              <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#B48A3E]/20 border border-[#E6C98F]/40 flex flex-col items-center justify-center text-[#E6C98F]">
+                <i data-lucide="shield-check" class="w-7 h-7"></i>
+                <span class="text-[9px] font-bold tracking-widest uppercase mt-0.5">TOP</span>
+              </div>
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded-md bg-[#E6C98F]/20 text-[#E6C98F] text-[10px] font-semibold uppercase tracking-wider mb-1.5">New Recognition</span>
+                <h3 class="font-serif-display text-xl font-semibold leading-tight">Castle Connolly Top Dentist</h3>
+                <p class="text-xs text-stone-300 mt-1">Peer-nominated distinction representing the top tier of practicing dentists.</p>
+              </div>
+            </div>
+
+            <!-- Boston Magazine 2018-2026 Continuous Streak -->
+            <div class="md:col-span-7 award-pill rounded-2xl bg-[#FAF9F6] border border-stone-200 p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="award" class="w-5 h-5 text-[#B48A3E]"></i>
+                  <h3 class="font-serif-display text-lg font-semibold text-[#1F352E]">Boston Magazine Top Dentist</h3>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#F8F1E3] text-[#8A6522]">2018 – 2026</span>
+              </div>
+              <div id="homeAwardsGrid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Lyle's Smiles? -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#4A7365]">Philosophy of Care</p>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#1F352E] mt-1">Why Lyle's Smiles?</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-7 border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-[#EBF1EE] text-[#1F352E] flex items-center justify-center mb-5">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif-display text-xl font-semibold text-[#1F352E] mb-2.5">(Com)Passionate Dentist</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Caring for patients is more than just being skilled and creating treatment plans. I also care for the person behind the smile.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-[#EBF1EE] text-[#1F352E] flex items-center justify-center mb-5">
+              <i data-lucide="shield-plus" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif-display text-xl font-semibold text-[#1F352E] mb-2.5">Custom Conservative Care</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Not only does each patient get a custom individualized treatment plan, but each tooth gets that same attention.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-[#EBF1EE] text-[#1F352E] flex items-center justify-center mb-5">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif-display text-xl font-semibold text-[#1F352E] mb-2.5">The Latest Techniques</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              I provide quality oral health care using the latest dental technology. I constantly learn and research to ensure my patients get the best quality and conservative care.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Blog & Toothtorials Preview -->
+      <div class="bg-[#EBF1EE]/50 border-t border-stone-200/80 py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-[#4A7365]">Learn &amp; Watch</p>
+              <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] mt-1">Latest from the Blog &amp; Toothtorials</h2>
+            </div>
+            <div class="flex gap-3">
+              <a href="#toothtorials" data-nav="toothtorials" class="text-sm font-medium text-[#1F352E] hover:text-[#4A7365] underline underline-offset-4">All Toothtorials</a>
+              <a href="#blog" data-nav="blog" class="text-sm font-medium text-[#1F352E] hover:text-[#4A7365] underline underline-offset-4">All Blog Posts</a>
+            </div>
+          </div>
+
+          <div id="homePreviewGrid" class="grid md:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Subscribe Section -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="bg-[#1F352E] text-white rounded-3xl p-8 sm:p-10 text-center shadow-lg">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#E6C98F]">Stay in the Loop</p>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold mt-2">New Toothtorials &amp; Dental Tips</h2>
+          <p class="text-sm text-stone-300 mt-2 max-w-md mx-auto">
+            Get notified when new blog posts, short-form videos, and practical oral health guides go live.
+          </p>
+          <form id="subscribeForm" class="mt-6 flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input
+              id="subscribeEmail"
+              type="email"
+              required
+              placeholder="Enter your email address"
+              class="flex-1 px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#E6C98F]"
+            />
+            <button type="submit" class="px-6 py-3 rounded-full bg-[#E6C98F] text-[#1F352E] font-semibold text-sm hover:bg-[#f0d8a8] transition-colors shrink-0">
+              Sign Up
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT VIEW ==================== -->
+    <section id="view-about" class="view-section">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+        <!-- Intro -->
+        <div class="grid md:grid-cols-12 gap-8 items-start">
+          <div class="md:col-span-7 space-y-5">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#4A7365]">Meet Your Dentist</p>
+            <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#1F352E]">I'm Dr. Lyle!</h1>
+            <p class="text-lg font-medium text-[#4A7365]">
+              I am a huge dental nerd and could not be prouder.
+            </p>
+            <p class="text-stone-600 leading-relaxed">
+              I now work in the suburbs of Boston at two private practices, providing comprehensive dentistry to those populations. I am proud to serve these areas and I always strive to give the best and most up to date care possible.
+            </p>
+
+            <!-- Education & Training -->
+            <div class="pt-2 space-y-3">
+              <h2 class="text-xs font-semibold uppercase tracking-widest text-stone-500">Education &amp; Training</h2>
+              <div class="space-y-2.5">
+                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-stone-200/80">
+                  <i data-lucide="graduation-cap" class="w-5 h-5 text-[#4A7365] mt-0.5 shrink-0"></i>
+                  <div>
+                    <p class="text-sm font-semibold text-[#1F352E]">General Practice Residency</p>
+                    <p class="text-xs text-stone-500">Johns Hopkins Hospital</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-stone-200/80">
+                  <i data-lucide="graduation-cap" class="w-5 h-5 text-[#4A7365] mt-0.5 shrink-0"></i>
+                  <div>
+                    <p class="text-sm font-semibold text-[#1F352E]">Doctor of Dental Medicine (DMD)</p>
+                    <p class="text-xs text-stone-500">Boston University Henry M. Goldman School of Dental Medicine &bull; Class of 2015</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-stone-200/80">
+                  <i data-lucide="graduation-cap" class="w-5 h-5 text-[#4A7365] mt-0.5 shrink-0"></i>
+                  <div>
+                    <p class="text-sm font-semibold text-[#1F352E]">Undergraduate</p>
+                    <p class="text-xs text-stone-500">Boston University: Sargent College &bull; Class of 2011</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Headshot Drop-in Slot -->
+          <div class="md:col-span-5">
+            <div class="rounded-3xl bg-white border border-stone-200 p-6 text-center shadow-sm">
+              <div class="aspect-[4/5] rounded-2xl bg-[#EBF1EE] border-2 border-dashed border-[#4A7365]/40 flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-14 h-14 rounded-full bg-white text-[#1F352E] flex items-center justify-center shadow-sm mb-3">
+                  <i data-lucide="user-round" class="w-7 h-7"></i>
+                </div>
+                <p class="text-sm font-semibold text-[#1F352E]">Dr. Lyle Headshot Slot</p>
+                <p class="text-xs text-stone-500 mt-1">Drop your photo into your GitHub repo (`images/dr-lyle.jpg`) and swap it in Antigravity.</p>
+              </div>
+              <div class="mt-4 flex flex-wrap justify-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-[#F8F1E3] text-[#8A6522] text-xs font-semibold">Boston Mag Top Dentist '18–'26</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] text-xs font-semibold">Castle Connolly Top Dentist</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dreams Story -->
+        <div class="bg-white rounded-3xl p-8 sm:p-10 border border-stone-200/80 shadow-sm grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-8 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#B48A3E]">The Inspiration</p>
+            <h2 class="font-serif-display text-3xl font-semibold text-[#1F352E]">Dreams</h2>
+            <p class="text-stone-600 leading-relaxed">
+              When I was in 5th grade I decided I wanted to be a dentist because of the stories I began to learn of my grandfather. In short, he was a dentist who was forced to use his skills as a prisoner in the concentration camps in WWII. These skills earned him slightly better treatment than other prisoners, allowing him to aid in the protection and even the escape of some prisoners.
+            </p>
+            <p class="text-stone-600 leading-relaxed">
+              Hearing these stories inspired me. As the dream of becoming a dentist grew so did the idea of a tooth shaped building. As I grew older I realized this is far fetched, but my sister drew this cartoon as a continuous reminder of those dreams.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="aspect-square rounded-2xl bg-[#FAF9F6] border-2 border-dashed border-stone-300 flex flex-col items-center justify-center p-5 text-center">
+              <i data-lucide="image" class="w-8 h-8 text-stone-400 mb-2"></i>
+              <p class="text-xs font-semibold text-[#1F352E]">Sister's Tooth-Building Cartoon</p>
+              <p class="text-[11px] text-stone-500 mt-1">Ready for your original drawing file (`images/tooth-building.jpg`).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOTHTORIALS VIEW ==================== -->
+    <section id="view-toothtorials" class="view-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#4A7365]">Short-Form Video &amp; Quick Guides</p>
+            <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#1F352E] mt-1">Toothtorials</h1>
+            <p class="text-stone-600 mt-2">
+              Quick, jargon-free dental videos and visual walkthroughs. Watch here or follow along on Instagram Reels and TikTok.
+            </p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="toothtorialFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="tt-filter px-4 py-2 rounded-full text-xs font-semibold bg-[#1F352E] text-white transition-colors">All</button>
+            <button type="button" data-filter="Instagram Reels" class="tt-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Instagram Reels</button>
+            <button type="button" data-filter="TikTok" class="tt-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">TikTok</button>
+            <button type="button" data-filter="Quick Guide" class="tt-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Quick Guides</button>
+          </div>
+        </div>
+
+        <!-- Video / Toothtorial Grid -->
+        <div id="toothtorialsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Social Connect Banner -->
+        <div class="mt-12 rounded-3xl bg-white border border-stone-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#EBF1EE] text-[#1F352E] flex items-center justify-center shrink-0">
+              <i data-lucide="video" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="font-serif-display text-xl font-semibold text-[#1F352E]">Follow for New Toothtorials</h2>
+              <p class="text-sm text-stone-600">Professional Instagram &amp; TikTok links are wired up in <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">SITE_CONFIG</code> so you can plug in your handles anytime.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 shrink-0">
+            <button type="button" data-social="instagram" class="px-5 py-2.5 rounded-full bg-[#1F352E] text-white text-xs font-semibold hover:bg-[#2C4A40] transition-colors inline-flex items-center gap-1.5">
+              <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+            </button>
+            <button type="button" data-social="tiktok" class="px-5 py-2.5 rounded-full bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition-colors inline-flex items-center gap-1.5">
+              <i data-lucide="clapperboard" class="w-4 h-4"></i> TikTok
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLOG VIEW ==================== -->
+    <section id="view-blog" class="view-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#4A7365]">Articles &amp; Deep Dives</p>
+            <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#1F352E] mt-1">The Blog</h1>
+            <p class="text-stone-600 mt-2">
+              Evidence-based explanations of modern dentistry, conservative treatments, and everyday oral health—written in plain English.
+            </p>
+          </div>
+
+          <!-- Search -->
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="blogSearchInput"
+              type="text"
+              placeholder="Search articles..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#4A7365]"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="blogFilters" class="flex flex-wrap gap-2 mb-8">
+          <button type="button" data-cat="all" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-[#1F352E] text-white transition-colors">All Topics</button>
+          <button type="button" data-cat="Family" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Family</button>
+          <button type="button" data-cat="Esthetics" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Esthetics</button>
+          <button type="button" data-cat="Restorative" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Restorative</button>
+          <button type="button" data-cat="Technology" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Technology</button>
+          <button type="button" data-cat="Preventive" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Preventive</button>
+        </div>
+
+        <!-- Blog Cards -->
+        <div id="blogGrid" class="grid md:grid-cols-3 gap-6">
+          <!-- Populated by JS -->
+        </div>
+        <div id="blogEmpty" class="hidden text-center py-12 bg-white rounded-2xl border border-stone-200">
+          <p class="text-stone-600 text-sm">No articles match your search. Try another keyword or clear the filter.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200/80 py-10 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-serif-display text-lg font-semibold text-[#1F352E]">Lyle's Smiles</p>
+        <p class="text-xs text-stone-500 mt-0.5">&copy; 2026 Lyle's Smiles &mdash; Dr. Lyle Smith, DMD. All Rights Reserved.</p>
+      </div>
+      <div class="flex items-center gap-5 text-xs font-medium text-stone-600">
+        <a href="#home" data-nav="home" class="hover:text-[#1F352E]">Home</a>
+        <a href="#about" data-nav="about" class="hover:text-[#1F352E]">About</a>
+        <a href="#toothtorials" data-nav="toothtorials" class="hover:text-[#1F352E]">Toothtorials</a>
+        <a href="#blog" data-nav="blog" class="hover:text-[#1F352E]">Blog</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Content Reader / Video Modal -->
+  <div id="contentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 sm:p-8 relative">
+      <button id="closeModalBtn" type="button" class="absolute top-5 right-5 p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 transition-colors" aria-label="Close modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-[#1F352E] text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium border border-white/10">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#E6C98F]"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EASY-TO-EDIT SITE CONFIGURATION (Update in Antigravity anytime!)
+    // =========================================================================
+    const SITE_CONFIG = {
+      // Paste your live Instagram & TikTok URLs here when ready:
+      instagramUrl: "",
+      tiktokUrl: "",
+      bostonMagYears: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    };
+
+    const TOOTHTORIALS = [
+      {
+        id: "tt-1",
+        title: "Why a Cracked Cusp Doesn't Always Mean a Root Canal",
+        platform: "Instagram Reels",
+        duration: "0:48",
+        tag: "Restorative",
+        summary: "A quick visual breakdown of how conservative crown preparation protects a fractured molar cusp before bacteria reach the nerve.",
+        takeaways: [
+          "Early biting sensitivity is often the first sign of a hairline cusp fracture.",
+          "Digital scans let us design a precise, conservative restoration without goopy impressions.",
+          "Catching cracks early saves natural tooth structure."
+        ]
+      },
+      {
+        id: "tt-2",
+        title: "Electric vs. Manual Toothbrush: What Actually Matters",
+        platform: "TikTok",
+        duration: "0:55",
+        tag: "Preventive",
+        summary: "It's less about the price tag and more about pressure control, 2-minute pacing, and angling toward the gumline.",
+        takeaways: [
+          "Look for a built-in pressure sensor to protect enamel and gums.",
+          "Angle bristles 45 degrees toward the gumline rather than scrubbing flat.",
+          "Replace brush heads every 3 months—or sooner if bristles fray."
+        ]
+      },
+      {
+        id: "tt-3",
+        title: "What Happens During a Digital Crown Scan?",
+        platform: "Quick Guide",
+        duration: "2 min read",
+        tag: "Technology",
+        summary: "Say goodbye to messy putty trays—see how 3D intraoral scanning captures your bite in minutes with micron-level accuracy.",
+        takeaways: [
+          "Zero gag-inducing impression material.",
+          "Instant 3D model lets us verify fit and margins on screen.",
+          "Faster turnaround with fewer bite adjustments at delivery."
+        ]
+      }
+    ];
+
+    const BLOG_POSTS = [
+      {
+        id: "blog-orig-1",
+        title: "Dentistry on my Mind and in my Blood",
+        category: "Family",
+        date: "April 21, 2020",
+        readTime: "4 min read",
+        excerpt: "My journey to becoming a 3rd-generation dentist starts as a WWII love story between my grandparents, Louis Fisher and Leah Singer.",
+        body: [
+          "My journey to becoming a dentist actually starts as a love story commencing toward the end of World War II. Louis Fisher and Leah Singer met in the Muhldorf concentration camp in Nazi Germany. Louis Fisher was a dentist in what is now modern-day Slovakia while Leah Singer resided in Poland. Meeting in a concentration camp is obviously not ideal, but if you can find love there it must be powerful.",
+          "As a dentist, Louis was tasked with procuring gold for the Nazis and risked his life stealing some of it to trade for food and goods to help other prisoners survive. Near the end of the war, his supervising officer gave him a gun and told him to get as many people out as possible. Leah refused to leave her older mother behind, so Louis reluctantly led an escape that saved many lives and promised to return for them.",
+          "After the war, Louis searched the recovery camps and reunited with Leah and her mother. They lived in Germany for two years before moving to the United States and settling in Long Island, NY. Rather than repeating dental school in the U.S., Louis opened a dental lab. Their son became a dentist, their daughter moved to Massachusetts, and I became a 3rd-generation dentist.",
+          "Although my grandfather passed away before I was born, his courage inspired me from elementary school onward to help others through dentistry. I shadowed my general dentist in high school and worked with my oral surgeon during college summers—confirming the path that brought me to dental school and my practice today."
+        ]
+      },
+      {
+        id: "blog-orig-2",
+        title: "What is in a Smile?",
+        category: "Esthetics",
+        date: "April 19, 2020",
+        readTime: "4 min read",
+        excerpt: "Patients often ask for teeth whitening for a brighter smile—but great smile design starts outside the mouth with face shape, lips, and gums.",
+        body: [
+          "Patients frequently ask for teeth whitening expecting a brighter, more youthful smile. While whitening can be a great tool, whether it alone achieves the result you want depends on a broader evaluation—one that actually starts outside the mouth.",
+          "First, we look at head shape (oval, rectangular, or triangular), which can be mirrored in tooth shape for a natural, custom look. Next come the lips, which frame the teeth: lip line height controls how much tooth and gum shows, fuller vs. thinner lips cast different shadows, and even lip color affects how bright teeth appear. Natural teeth also have multiple layers, shades, and subtle characterization rather than being flat, opaque white.",
+          "We also evaluate gum tissues (gingiva) to see whether excess gum tissue makes teeth appear short, and then assess the teeth themselves by shape, size, position, and base undertone (slight grey, yellow, or orange). Whitening works best when shape, size, and position are already ideal. Position changes are best addressed with orthodontics like Invisalign (often paired with whitening), while veneers may be considered when shape, size, or color needs a broader change.",
+          "The takeaway: bright and white isn't always the best answer. Come in for a personalized smile evaluation so we can build a plan tailored to you."
+        ]
+      },
+      {
+        id: "blog-1",
+        title: "What Does 'Conservative Dentistry' Actually Mean?",
+        category: "Restorative",
+        date: "December 2026",
+        readTime: "4 min read",
+        excerpt: "Why preserving healthy natural tooth structure is the gold standard—and how modern bonding and ceramics make it possible.",
+        body: [
+          "When patients hear 'conservative dentistry,' they sometimes think it means doing less. In reality, it means being more precise: removing only what is damaged or decayed while preserving as much healthy, natural enamel and dentin as possible.",
+          "Every tooth has a finite amount of natural structure. Modern adhesive materials, high-strength ceramics, and digital diagnostics allow us to restore strength and function without unnecessarily aggressive preparation.",
+          "During every exam, we look at both the big picture of your bite and the individual health of each tooth so your treatment plan is tailored—not one-size-fits-all."
+        ]
+      },
+      {
+        id: "blog-2",
+        title: "Digital Impressions & 3D Imaging: How Tech Improves Comfort",
+        category: "Technology",
+        date: "December 2026",
+        readTime: "3 min read",
+        excerpt: "From 3D CBCT scans to optical intraoral scanners, here is how modern dental technology makes visits faster and more predictable.",
+        body: [
+          "If you remember biting into trays of cold putty for a crown or nightguard, modern digital dentistry is a welcome change. Optical scanners take thousands of tiny images per second to build an exact 3D model of your teeth.",
+          "For surgical planning like dental implants, 3D CBCT imaging lets us visualize bone volume and anatomy before treatment even begins—making procedures safer, gentler, and more predictable."
+        ]
+      },
+      {
+        id: "blog-3",
+        title: "5 Everyday Habits That Quietly Wear Down Your Enamel",
+        category: "Preventive",
+        date: "December 2026",
+        readTime: "3 min read",
+        excerpt: "Small daily routines—from sparkling water timing to nighttime clenching—can add up over years. Here's how to protect your smile.",
+        body: [
+          "Enamel is the hardest substance in the human body, but it doesn't regenerate once worn away. Acidic drinks sipped slowly over hours, brushing immediately after citrus or coffee, and unnoticed nighttime grinding are three of the most common culprits.",
+          "Simple tweaks—like rinsing with plain water after acidic drinks, waiting 30 minutes before brushing, and asking about a custom nightguard if you wake up with jaw tension—go a long way."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let currentView = "home";
+    let ttFilter = "all";
+    let blogCategory = "all";
+    let blogQuery = "";
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3200);
+    }
+
+    function setView(viewName) {
+      const valid = ["home", "about", "toothtorials", "blog"];
+      currentView = valid.includes(viewName) ? viewName : "home";
+
+      document.querySelectorAll(".view-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === "view-" + currentView);
+      });
+
+      document.querySelectorAll(".nav-link").forEach(link => {
+        const active = link.dataset.nav === currentView;
+        link.classList.toggle("bg-[#1F352E]", active);
+        link.classList.toggle("text-white", active);
+        link.classList.toggle("text-stone-600", !active);
+        link.classList.toggle("hover:bg-stone-200/60", !active);
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        const active = link.dataset.nav === currentView;
+        link.classList.toggle("bg-[#EBF1EE]", active);
+        link.classList.toggle("text-[#1F352E]", active);
+        link.classList.toggle("text-stone-600", !active);
+      });
+
+      document.getElementById("mobileMenu").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHomeAwards() {
+      const grid = document.getElementById("homeAwardsGrid");
+      grid.innerHTML = SITE_CONFIG.bostonMagYears.map(yr => `
+        <div class="rounded-xl bg-white border border-stone-200/90 py-2.5 px-1 text-center shadow-xs">
+          <div class="text-[10px] uppercase tracking-wider text-[#B48A3E] font-bold">Top</div>
+          <div class="text-sm font-bold text-[#1F352E]">${yr}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderHomePreview() {
+      const grid = document.getElementById("homePreviewGrid");
+      const items = [
+        { type: "Toothtorial", id: TOOTHTORIALS[0].id, title: TOOTHTORIALS[0].title, meta: TOOTHTORIALS[0].platform + " · " + TOOTHTORIALS[0].duration, desc: TOOTHTORIALS[0].summary },
+        { type: "Blog", id: BLOG_POSTS[0].id, title: BLOG_POSTS[0].title, meta: BLOG_POSTS[0].category + " · " + BLOG_POSTS[0].readTime, desc: BLOG_POSTS[0].excerpt },
+        { type: "Blog", id: BLOG_POSTS[1].id, title: BLOG_POSTS[1].title, meta: BLOG_POSTS[1].category + " · " + BLOG_POSTS[1].readTime, desc: BLOG_POSTS[1].excerpt }
+      ];
+      grid.innerHTML = items.map(item => `
+        <article class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] font-semibold">${item.type}</span>
+              <span class="text-stone-500">${item.meta}</span>
+            </div>
+            <h3 class="font-serif-display text-lg font-semibold text-[#1F352E] leading-snug mb-2">${item.title}</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">${item.desc}</p>
+          </div>
+          <button type="button" data-open-type="${item.type.toLowerCase()}" data-open-id="${item.id}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
+            ${item.type === "Toothtorial" ? "Open Toothtorial" : "Read Article"} &rarr;
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function renderToothtorials() {
+      const grid = document.getElementById("toothtorialsGrid");
+      const filtered = ttFilter === "all"
+        ? TOOTHTORIALS
+        : TOOTHTORIALS.filter(t => t.platform === ttFilter);
+
+      grid.innerHTML = filtered.map(t => `
+        <article class="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div class="h-40 bg-gradient-to-br from-[#1F352E] to-[#3A5F52] p-5 flex flex-col justify-between text-white relative">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm font-medium">${t.platform}</span>
+              <span class="font-mono text-[#E6C98F]">${t.duration}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-full bg-[#E6C98F] text-[#1F352E] flex items-center justify-center">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              </span>
+              <span class="text-xs text-stone-200 font-medium">${t.tag}</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif-display text-lg font-semibold text-[#1F352E] leading-snug mb-2">${t.title}</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">${t.summary}</p>
+            </div>
+            <button type="button" data-open-type="toothtorial" data-open-id="${t.id}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
+              View Key Takeaways &rarr;
+            </button>
+          </div>
+        </article>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function renderBlog() {
+      const grid = document.getElementById("blogGrid");
+      const empty = document.getElementById("blogEmpty");
+      const q = blogQuery.trim().toLowerCase();
+
+      const filtered = BLOG_POSTS.filter(post => {
+        const matchCat = blogCategory === "all" || post.category === blogCategory;
+        const matchQ = !q || post.title.toLowerCase().includes(q) || post.excerpt.toLowerCase().includes(q) || post.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(post => `
+        <article class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] font-semibold">${post.category}</span>
+              <span class="text-stone-500">${post.readTime}</span>
+            </div>
+            <h3 class="font-serif-display text-xl font-semibold text-[#1F352E] leading-snug mb-2">${post.title}</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">${post.excerpt}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+            <span class="text-xs text-stone-400">${post.date}</span>
+            <button type="button" data-open-type="blog" data-open-id="${post.id}" class="text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
+              Read Full Post &rarr;
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(type, id) {
+      const modal = document.getElementById("contentModal");
+      const body = document.getElementById("modalBody");
+
+      if (type === "blog") {
+        const post = BLOG_POSTS.find(p => p.id === id);
+        if (!post) return;
+        body.innerHTML = `
+          <span class="inline-block px-3 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] text-xs font-semibold mb-3">${post.category} &bull; ${post.readTime}</span>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] leading-tight">${post.title}</h2>
+          <p class="text-xs text-stone-500 mt-1 mb-6">By Dr. Lyle Smith, DMD &bull; ${post.date}</p>
+          <div class="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
+            ${post.body.map(p => `<p>${p}</p>`).join("")}
+          </div>
+        `;
+      } else {
+        const item = TOOTHTORIALS.find(t => t.id === id);
+        if (!item) return;
+        body.innerHTML = `
+          <span class="inline-block px-3 py-1 rounded-full bg-[#F8F1E3] text-[#8A6522] text-xs font-semibold mb-3">${item.platform} &bull; ${item.duration}</span>
+          <h2 class="font-serif-display text-2xl font-semibold text-[#1F352E] leading-tight mb-3">${item.title}</h2>
+          <p class="text-sm text-stone-600 leading-relaxed mb-5">${item.summary}</p>
+          <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200 p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#4A7365] mb-3">Key Takeaways</p>
+            <ul class="space-y-2 text-sm text-stone-700 list-disc pl-5">
+              ${item.takeaways.map(k => `<li>${k}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("contentModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener("click", (e) => {
+      const nav = e.target.closest("[data-nav]");
+      if (nav) {
+        e.preventDefault();
+        const target = nav.dataset.nav;
+        window.location.hash = target;
+        setView(target);
+        return;
+      }
+
+      const openBtn = e.target.closest("[data-open-id]");
+      if (openBtn) {
+        openModal(openBtn.dataset.openType, openBtn.dataset.openId);
+        return;
+      }
+
+      const socialBtn = e.target.closest("[data-social]");
+      if (socialBtn) {
+        const platform = socialBtn.dataset.social;
+        const url = platform === "instagram" ? SITE_CONFIG.instagramUrl : SITE_CONFIG.tiktokUrl;
+        if (url) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        } else {
+          showToast(`Add your ${platform === "instagram" ? "Instagram" : "TikTok"} URL in SITE_CONFIG when ready!`);
+        }
+        return;
+      }
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+
+    document.getElementById("toothtorialFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tt-filter");
+      if (!btn) return;
+      ttFilter = btn.dataset.filter;
+      document.querySelectorAll(".tt-filter").forEach(b => {
+        const active = b.dataset.filter === ttFilter;
+        b.classList.toggle("bg-[#1F352E]", active);
+        b.classList.toggle("text-white", active);
+        b.classList.toggle("bg-white", !active);
+        b.classList.toggle("text-stone-700", !active);
+      });
+      renderToothtorials();
+    });
+
+    document.getElementById("blogFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".blog-filter");
+      if (!btn) return;
+      blogCategory = btn.dataset.cat;
+      document.querySelectorAll(".blog-filter").forEach(b => {
+        const active = b.dataset.cat === blogCategory;
+        b.classList.toggle("bg-[#1F352E]", active);
+        b.classList.toggle("text-white", active);
+        b.classList.toggle("bg-white", !active);
+        b.classList.toggle("text-stone-700", !active);
+      });
+      renderBlog();
+    });
+
+    document.getElementById("blogSearchInput").addEventListener("input", (e) => {
+      blogQuery = e.target.value;
+      renderBlog();
+    });
+
+    document.getElementById("subscribeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("subscribeEmail");
+      if (input.value.trim()) {
+        showToast("Thanks for subscribing to Lyle's Smiles!");
+        input.value = "";
+      }
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("contentModal").addEventListener("click", (e) => {
+      if (e.target.id === "contentModal") closeModal();
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hash = window.location.hash.replace("#", "") || "home";
+      setView(hash);
+    });
+
+    // Init
+    renderHomeAwards();
+    renderHomePreview();
+    renderToothtorials();
+    renderBlog();
+    setView(window.location.hash.replace("#", "") || "home");
+    lucide.createIcons();
+  </script>
+</body>
+</html>
