@@ -587,13 +587,101 @@
 
     const BLOG_POSTS = [
       {
+        id: "cavities-ph-seltzers",
+        slug: "cavities-ph-seltzers",
+        title: "Heaven vs. Hell for Your Teeth: How Seltzers, Sugar, and pH Cause Cavities",
+        category: "Preventive",
+        author: "Lyle Smith, DMD",
+        date: "December 22, 2026",
+        isoDate: "2026-12-22T15:30:00",
+        readTime: "4 min read",
+        coverImage: "images/cavities-ph-seltzers-hero.jpg",
+        coverAlt: "Teeth Heaven vs Hell arcade cartoon showing acid zone vs saliva shield",
+        coverPosition: "object-center",
+        heroImage: "images/cavities-ph-seltzers-hero.jpg",
+        heroAlt: "Teeth Heaven vs Hell arcade cartoon showing acid zone vs saliva shield",
+        tags: ["Preventive", "Cavities", "pH", "Seltzer", "Enamel", "Dental Tips"],
+        excerpt: "Cavities aren't just about candy—they're a pH game. Learn how sugar, sparkling waters, and sipping habits push enamel below pH 5.5 and how to stay in the Heaven Zone.",
+        body: [
+          { html: "Most people hear the word <em>cavities</em> and immediately think of one thing: candy. Sugar definitely plays a starring role—but there is a bigger plot twist happening right inside your mouth every time you take a sip of a seltzer, soda, or iced coffee." },
+          { html: "<strong class=\"font-semibold text-[#1F352E]\">Cavities are really a pH game.</strong> When the pH in your mouth drops below <strong class=\"font-semibold text-[#1F352E]\">5.5</strong>, your tooth enamel crosses into the danger zone and starts to demineralize [1, 2]." },
+          { heading: "Wait—How Does Sugar Actually Cause a Cavity?" },
+          { html: "Sugar doesn’t melt your teeth by itself. Instead, cavity-causing bacteria living in plaque eat the sugars and fermentable carbs you consume and <strong class=\"font-semibold text-[#1F352E]\">excrete</strong> (release as waste) <strong class=\"font-semibold text-[#1F352E]\">acid</strong>—specifically lactic acid—directly onto your tooth surface, just like the bacteria in the illustration above firing a super soaker loaded with acid [1]." },
+          "That acid quickly drops the local pH below 5.5 [1]. Once you’re below 5.5, minerals start dissolving out of your enamel. Give your mouth a break, and your saliva goes to work—balancing the pH back toward neutral (7.0), adding minerals back to rebuild your enamel, and strengthening that protective force field.",
+          { heading: "Where Do Seltzers & Carbonated Drinks Fit In?" },
+          { html: "Plain seltzer doesn’t have sugar, so it’s easy to assume it’s just like regular water. The catch is the bubbles: carbonation is created by dissolving CO<sub>2</sub> into water, forming <strong class=\"font-semibold text-[#1F352E]\">carbonic acid</strong>." },
+          {
+            list: [
+              {
+                lead: "Plain carbonated water",
+                html: "often lands between <strong class=\"font-semibold text-[#1F352E]\">pH 4.18 and 5.87</strong>—meaning many bottles dip below the critical 5.5 threshold [2]."
+              },
+              {
+                lead: "Flavored sparkling waters",
+                html: "can drop even lower (<strong class=\"font-semibold text-[#1F352E]\">pH 2.74–3.34</strong> in laboratory testing), with erosive potential similar to pure orange juice [3]."
+              },
+              {
+                lead: "Sodas and sweetened carbonated drinks",
+                html: "hit you twice: they start out acidic <em>and</em> hand sugar straight to the bacteria so they can squirt even more acid onto your enamel [4]."
+              }
+            ]
+          },
+          {
+            splitCards: [
+              {
+                tone: "danger",
+                title: "Hell Zone (pH < 5.5)",
+                html: "Acid-loving bacteria thrive, blasting acid onto enamel while minerals dissolve out. Sipping acidic drinks or snacking all day traps your teeth here—never giving your defenses a chance to reset."
+              },
+              {
+                tone: "safe",
+                title: "Heaven Zone (pH ~7.0)",
+                html: "Your saliva shield is up, buffering acids and keeping enamel strong. Plain water, pH-balanced foods, and gentle pH-balanced rinses like <strong class=\"font-semibold text-sky-950\">CloSYS</strong> or <strong class=\"font-semibold text-sky-950\">TheraBreath</strong> help keep your mouth in the safe zone."
+              }
+            ]
+          },
+          { heading: "One Acid Attack vs. Constant Attacks" },
+          { html: "Here is the rule that changes everything for my patients: <strong class=\"font-semibold text-[#1F352E]\">it’s not just <em>what</em> you drink—it’s <em>how long</em> you take to drink it.</strong>" },
+          { html: "If you drink a seltzer or coffee over 15 minutes with a meal, your mouth takes <strong class=\"font-semibold text-[#1F352E]\">one short acid hit</strong>, and then your saliva goes right back to work as a force field. If you nurse that same seltzer or iced coffee for three hours straight, you are repeatedly knocking your mouth below pH 5.5 and keeping your defenses down all morning [1, 4]." },
+          { heading: "Easy Wins to Stay on the Heaven Side" },
+          {
+            orderedList: [
+              { lead: "Drink it, don’t nurse it.", html: "Enjoy your seltzer, soda, or coffee in a shorter window instead of sipping all afternoon." },
+              { lead: "Chase with plain water", html: "to quickly help dilute acid and support your saliva buffer." },
+              { lead: "Use a pH-balanced rinse", html: "like <strong class=\"font-semibold text-[#1F352E]\">CloSYS</strong> or <strong class=\"font-semibold text-[#1F352E]\">TheraBreath</strong> before brushing to help keep your oral environment neutral." },
+              { lead: "Brush last &amp; spit, don’t rinse", html: "so fluoride strengthens your enamel against future acid attacks." }
+            ]
+          },
+          {
+            references: [
+              {
+                text: "The Evolving Microbiome of Dental Caries (plaque pH &amp; critical pH 5.5). <em>National Library of Medicine (PMC).</em>",
+                url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10819217/"
+              },
+              {
+                text: "Effect of carbonated water manufactured by a soda carbonator on etched or sealed enamel. <em>National Library of Medicine (PMC).</em>",
+                url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5702778/"
+              },
+              {
+                text: "The erosive potential of flavoured sparkling water drinks. <em>PubMed.</em> PMID: 17263857.",
+                url: "https://pubmed.ncbi.nlm.nih.gov/17263857/"
+              },
+              {
+                text: "Damage from Carbonated Soft Drinks on Enamel: A Systematic Review. <em>Nutrients.</em> 2023 Apr 6;15(7):1785. PMID: 37049624.",
+                url: "https://pubmed.ncbi.nlm.nih.gov/37049624/"
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: "hit-pause-on-the-rinse",
         slug: "hit-pause-on-the-rinse",
         title: "Hit Pause on the Rinse: Why You Should Spit, Not Rinse, After Brushing",
         category: "Preventive",
         author: "Lyle Smith, DMD",
         date: "December 22, 2026",
-        isoDate: "2026-12-22",
+        isoDate: "2026-12-22T14:00:00",
         readTime: "4 min read",
         coverImage: "images/blog-spit-dont-rinse-hero.jpg",
         coverAlt: "Spit! Don't Rinse! arcade illustration",
@@ -1076,6 +1164,27 @@
                 return `
                   <div class="rounded-2xl bg-[#F8F1E3]/70 border border-[#B48A3E]/30 p-4 text-xs sm:text-sm text-stone-700">
                     ${block.note}
+                  </div>
+                `;
+              }
+              if (block.splitCards) {
+                return `
+                  <div class="grid sm:grid-cols-2 gap-4 my-5">
+                    ${block.splitCards.map(card => {
+                      const isDanger = card.tone === "danger";
+                      const boxClass = isDanger
+                        ? "bg-rose-50/90 border-rose-200/90"
+                        : "bg-sky-50/90 border-sky-200/90";
+                      const titleClass = isDanger
+                        ? "text-rose-800"
+                        : "text-sky-900";
+                      return `
+                        <div class="rounded-2xl border p-5 ${boxClass}">
+                          <h4 class="font-serif-display text-lg font-semibold ${titleClass} mb-2">${card.title}</h4>
+                          <p class="text-sm text-stone-700 leading-relaxed">${card.html || card.text}</p>
+                        </div>
+                      `;
+                    }).join("")}
                   </div>
                 `;
               }
