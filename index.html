@@ -566,11 +566,26 @@
         category: "Family",
         date: "April 21, 2020",
         readTime: "4 min read",
+        coverImage: "images/nanny-and-poppy.webp",
+        coverAlt: "Louis Fisher and Leah Singer walking together after WWII",
+        coverPosition: "object-[50%_22%]",
         excerpt: "My journey to becoming a 3rd-generation dentist starts as a WWII love story between my grandparents, Louis Fisher and Leah Singer.",
         body: [
           "My journey to becoming a dentist actually starts as a love story commencing toward the end of World War II. Louis Fisher and Leah Singer met in the Muhldorf concentration camp in Nazi Germany. Louis Fisher was a dentist in what is now modern-day Slovakia while Leah Singer resided in Poland. Meeting in a concentration camp is obviously not ideal, but if you can find love there it must be powerful.",
+          {
+            image: "images/nanny-and-poppy.webp",
+            alt: "Louis Fisher and Leah Singer walking down a street together",
+            caption: "My grandparents, Louis Fisher and Leah Singer (Poppy & Nanny)",
+            maxWidth: "max-w-sm"
+          },
           "As a dentist, Louis was tasked with procuring gold for the Nazis and risked his life stealing some of it to trade for food and goods to help other prisoners survive. Near the end of the war, his supervising officer gave him a gun and told him to get as many people out as possible. Leah refused to leave her older mother behind, so Louis reluctantly led an escape that saved many lives and promised to return for them.",
           "After the war, Louis searched the recovery camps and reunited with Leah and her mother. They lived in Germany for two years before moving to the United States and settling in Long Island, NY. Rather than repeating dental school in the U.S., Louis opened a dental lab. Their son became a dentist, their daughter moved to Massachusetts, and I became a 3rd-generation dentist.",
+          {
+            image: "images/poppy-dental-lab.jpg",
+            alt: "Dr. Louis Fisher in a white dental coat working with a dental instrument",
+            caption: "My grandfather, Louis Fisher, at work",
+            maxWidth: "max-w-[230px]"
+          },
           "Although my grandfather passed away before I was born, his courage inspired me from elementary school onward to help others through dentistry. I shadowed my general dentist in high school and worked with my oral surgeon during college summers—confirming the path that brought me to dental school and my practice today."
         ]
       },
@@ -580,10 +595,25 @@
         category: "Esthetics",
         date: "April 19, 2020",
         readTime: "4 min read",
+        coverImage: "images/smile-before-after.webp",
+        coverAlt: "Before and after teeth whitening comparison",
+        coverPosition: "object-center",
         excerpt: "Patients often ask for teeth whitening for a brighter smile—but great smile design starts outside the mouth with face shape, lips, and gums.",
         body: [
           "Patients frequently ask for teeth whitening expecting a brighter, more youthful smile. While whitening can be a great tool, whether it alone achieves the result you want depends on a broader evaluation—one that actually starts outside the mouth.",
+          {
+            image: "images/smile-before-after.webp",
+            alt: "Before and after teeth whitening smile comparison",
+            caption: "Whitening works best when tooth shape, size, and position are already ideal.",
+            maxWidth: "max-w-md"
+          },
           "First, we look at head shape (oval, rectangular, or triangular), which can be mirrored in tooth shape for a natural, custom look. Next come the lips, which frame the teeth: lip line height controls how much tooth and gum shows, fuller vs. thinner lips cast different shadows, and even lip color affects how bright teeth appear. Natural teeth also have multiple layers, shades, and subtle characterization rather than being flat, opaque white.",
+          {
+            image: "images/smile-bright-white.webp",
+            alt: "Close-up of a bright white smile framed by red lips",
+            caption: "Lips, lighting, and natural translucency all influence how bright and lifelike a smile appears.",
+            maxWidth: "max-w-lg"
+          },
           "We also evaluate gum tissues (gingiva) to see whether excess gum tissue makes teeth appear short, and then assess the teeth themselves by shape, size, position, and base undertone (slight grey, yellow, or orange). Whitening works best when shape, size, and position are already ideal. Position changes are best addressed with orthodontics like Invisalign (often paired with whitening), while veneers may be considered when shape, size, or color needs a broader change.",
           "The takeaway: bright and white isn't always the best answer. Come in for a personalized smile evaluation so we can build a plan tailored to you."
         ]
@@ -762,16 +792,23 @@
       empty.classList.add("hidden");
 
       grid.innerHTML = filtered.map(post => `
-        <article class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+        <article class="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
           <div>
-            <div class="flex items-center justify-between text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] font-semibold">${post.category}</span>
-              <span class="text-stone-500">${post.readTime}</span>
+            ${post.coverImage ? `
+              <button type="button" data-open-type="blog" data-open-id="${post.id}" class="block w-full h-48 overflow-hidden bg-stone-100 border-b border-stone-200/70 focus:outline-none">
+                <img src="${post.coverImage}" alt="${post.coverAlt || post.title}" class="w-full h-full object-cover ${post.coverPosition || "object-center"} hover:scale-[1.03] transition-transform duration-300" />
+              </button>
+            ` : ""}
+            <div class="p-6 pb-0">
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] font-semibold">${post.category}</span>
+                <span class="text-stone-500">${post.readTime}</span>
+              </div>
+              <h3 class="font-serif-display text-xl font-semibold text-[#1F352E] leading-snug mb-2">${post.title}</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">${post.excerpt}</p>
             </div>
-            <h3 class="font-serif-display text-xl font-semibold text-[#1F352E] leading-snug mb-2">${post.title}</h3>
-            <p class="text-sm text-stone-600 leading-relaxed">${post.excerpt}</p>
           </div>
-          <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <div class="p-6 pt-4 mt-5 border-t border-stone-100 flex items-center justify-between">
             <span class="text-xs text-stone-400">${post.date}</span>
             <button type="button" data-open-type="blog" data-open-id="${post.id}" class="text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
               Read Full Post &rarr;
@@ -792,8 +829,18 @@
           <span class="inline-block px-3 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] text-xs font-semibold mb-3">${post.category} &bull; ${post.readTime}</span>
           <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] leading-tight">${post.title}</h2>
           <p class="text-xs text-stone-500 mt-1 mb-6">By Dr. Lyle Smith, DMD &bull; ${post.date}</p>
-          <div class="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
-            ${post.body.map(p => `<p>${p}</p>`).join("")}
+          <div class="space-y-5 text-sm sm:text-base text-stone-700 leading-relaxed">
+            ${post.body.map(block => {
+              if (typeof block === "string") {
+                return `<p>${block}</p>`;
+              }
+              return `
+                <figure class="${block.maxWidth || "max-w-lg"} mx-auto my-6 rounded-2xl overflow-hidden bg-[#FAF9F6] border border-stone-200/90 shadow-xs">
+                  <img src="${block.image}" alt="${block.alt || ""}" class="w-full h-auto block" />
+                  ${block.caption ? `<figcaption class="px-4 py-2.5 text-xs text-stone-500 text-center border-t border-stone-200/70">${block.caption}</figcaption>` : ""}
+                </figure>
+              `;
+            }).join("")}
           </div>
         `;
       } else {
