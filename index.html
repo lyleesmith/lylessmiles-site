@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lyle's Smiles | Dr. Lyle Smith, DMD</title>
+  <link rel="icon" type="image/png" href="images/tooth-crown-logo.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,23 +57,9 @@
       <div class="flex items-center justify-between h-16 sm:h-20">
         <!-- Brand -->
         <a href="#home" data-nav="home" class="flex items-center gap-2.5 group">
-          <!-- Original Tooth Crown Logo SVG (swap with <img src="images/tooth-crown-logo.png" alt="Lyle's Smiles logo" class="w-10 h-10 object-contain"> in Antigravity) -->
+          <!-- Original Tooth Crown Logo -->
           <div class="w-10 h-10 rounded-xl bg-white border border-stone-200/90 flex items-center justify-center shadow-xs group-hover:border-[#B48A3E] transition-colors p-1">
-            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lyle's Smiles tooth crown logo">
-              <!-- Stylized Molar Tooth -->
-              <path d="M18 22C13 22 10 27 11 33C12 39 15 44 16 51C16.8 56 19.5 58 22 57C24.5 56 26.5 49 29 49C31.5 49 33.5 56 36 57C38.5 58 41.2 56 42 51C43 44 46 39 47 33C48 27 45 22 40 22C36 22 33 24.5 29 24.5C25 24.5 22 22 18 22Z" fill="#FFFFFF" stroke="#1E2523" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M21 29.5C24.5 31.2 33.5 31.2 37 29.5" stroke="#1E2523" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- Tilted Five-Pointed Gold Crown -->
-              <g transform="translate(32, 6) rotate(22)">
-                <path d="M2 16L0 6L6 10L11 3L16 10L22 6L20 16H2Z" fill="#C9A25B"/>
-                <rect x="2.5" y="17.5" width="17" height="3" rx="1.5" fill="#C9A25B"/>
-                <circle cx="0" cy="5.5" r="1.6" fill="#C9A25B"/>
-                <circle cx="11" cy="2.2" r="1.8" fill="#C9A25B"/>
-                <circle cx="22" cy="5.5" r="1.6" fill="#C9A25B"/>
-                <circle cx="8" cy="12.5" r="1.2" fill="#FFFFFF"/>
-                <circle cx="14" cy="12.5" r="1.2" fill="#FFFFFF"/>
-              </g>
-            </svg>
+            <img src="images/tooth-crown-logo.png" alt="Lyle's Smiles tooth crown logo" class="w-full h-full object-contain" />
           </div>
           <div>
             <span class="font-serif-display text-xl font-semibold tracking-tight text-[#1F352E] block leading-none">Lyle's Smiles</span>
@@ -375,11 +362,16 @@
             </p>
           </div>
           <div class="md:col-span-4">
-            <div class="aspect-square rounded-2xl bg-[#FAF9F6] border-2 border-dashed border-stone-300 flex flex-col items-center justify-center p-5 text-center">
-              <i data-lucide="image" class="w-8 h-8 text-stone-400 mb-2"></i>
-              <p class="text-xs font-semibold text-[#1F352E]">Sister's Tooth-Building Cartoon</p>
-              <p class="text-[11px] text-stone-500 mt-1">Ready for your original drawing file (`images/tooth-building.jpg`).</p>
-            </div>
+            <figure class="rounded-2xl overflow-hidden bg-[#FAF9F6] border border-stone-200 shadow-xs">
+              <img
+                src="images/tooth-building.jpg"
+                alt="Cartoon drawing of Dr. Lyle Smith in front of a tooth-shaped dental building"
+                class="w-full h-auto block"
+              />
+              <figcaption class="px-4 py-2.5 text-[11px] text-stone-500 text-center border-t border-stone-200/70">
+                The tooth-shaped building — drawn by Dr. Lyle's sister
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -482,9 +474,12 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-stone-200/80 py-10 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-left">
-        <p class="font-serif-display text-lg font-semibold text-[#1F352E]">Lyle's Smiles</p>
-        <p class="text-xs text-stone-500 mt-0.5">&copy; 2026 Lyle's Smiles &mdash; Dr. Lyle Smith, DMD. All Rights Reserved.</p>
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <img src="images/tooth-crown-logo.png" alt="Lyle's Smiles logo" class="w-8 h-8 object-contain shrink-0" />
+        <div>
+          <p class="font-serif-display text-lg font-semibold text-[#1F352E]">Lyle's Smiles</p>
+          <p class="text-xs text-stone-500 mt-0.5">&copy; 2026 Lyle's Smiles &mdash; Dr. Lyle Smith, DMD. All Rights Reserved.</p>
+        </div>
       </div>
       <div class="flex items-center gap-5 text-xs font-medium text-stone-600">
         <a href="#home" data-nav="home" class="hover:text-[#1F352E]">Home</a>
