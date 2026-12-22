@@ -465,6 +465,7 @@
         <!-- Category Filters -->
         <div id="blogFilters" class="flex flex-wrap gap-2 mb-8">
           <button type="button" data-cat="all" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-[#1F352E] text-white transition-colors">All Topics</button>
+          <button type="button" data-cat="Toothtorials" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Toothtorials</button>
           <button type="button" data-cat="Family" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Family</button>
           <button type="button" data-cat="Esthetics" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Esthetics</button>
           <button type="button" data-cat="Restorative" class="blog-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-[#1F352E] transition-colors">Restorative</button>
@@ -572,6 +573,45 @@
     ];
 
     const BLOG_POSTS = [
+      {
+        id: "welcome-to-toothtorials",
+        slug: "welcome-to-toothtorials",
+        title: "Welcome to Toothtorials: Dentistry, Minus the Stress",
+        category: "Toothtorials",
+        author: "Lyle Smith, DMD",
+        date: "December 22, 2026",
+        isoDate: "2026-12-22",
+        readTime: "3 min read",
+        tags: ["Toothtorials", "Patient Education", "Dental Tips", "Misconceptions"],
+        excerpt: "Toothtorials are bite-sized pieces of dental education built for real life—facts, common misconceptions, and plain-English answers to make your next dental visit easier and less stressful.",
+        body: [
+          "Going to the dentist shouldn't feel like sitting through a pop quiz you didn't study for.",
+          "Most of the anxiety people feel in the dental chair comes from the unknown—hearing unfamiliar terms, getting surprised by a recommendation, or trying to sort through conflicting advice online. When you actually understand what's happening in your mouth and why your dentist recommends certain things, the whole experience gets a lot easier.",
+          "That's why I started Toothtorials.",
+          { heading: "What Toothtorials Are" },
+          "Toothtorials are bite-sized pieces of dental education built for real life—not dental school textbooks. Each post breaks down one topic at a time in plain English so you can walk into your next appointment feeling informed, prepared, and way less stressed.",
+          { heading: "What You'll Find Here" },
+          {
+            list: [
+              {
+                lead: "Facts over fluff.",
+                text: "Straightforward explanations backed by clinical experience and real research, without the jargon."
+              },
+              {
+                lead: "Common misconceptions, cleared up.",
+                text: "From rinsing after brushing to why we don't always drill every cavity we see, I'll tackle the exact myths and questions I hear from patients every single day."
+              },
+              {
+                lead: "What actually happens in the chair.",
+                text: "Quick breakdowns of X-rays, exams, \"watches,\" crowns vs. fillings, root canals, implants, and even dental insurance—so there are no surprises when it's time to talk treatment."
+              }
+            ]
+          },
+          { heading: "The Goal" },
+          "You shouldn't have to wait until something hurts to understand your own teeth. My goal with Toothtorials is simple: give you clear, practical knowledge you can use at home and bring into your next visit, so dentistry feels less intimidating and more like a partnership.",
+          "Stick around, follow along, and if there's a dental question you've always wanted a straight answer to—send it my way. It might be the next Toothtorial."
+        ]
+      },
       {
         id: "blog-orig-1",
         title: "Dentistry on my Mind and in my Blood",
@@ -792,7 +832,8 @@
 
       const filtered = BLOG_POSTS.filter(post => {
         const matchCat = blogCategory === "all" || post.category === blogCategory;
-        const matchQ = !q || post.title.toLowerCase().includes(q) || post.excerpt.toLowerCase().includes(q) || post.category.toLowerCase().includes(q);
+        const matchTags = (post.tags || []).some(tag => tag.toLowerCase().includes(q));
+        const matchQ = !q || post.title.toLowerCase().includes(q) || post.excerpt.toLowerCase().includes(q) || post.category.toLowerCase().includes(q) || matchTags;
         return matchCat && matchQ;
       });
 
@@ -837,14 +878,30 @@
       if (type === "blog") {
         const post = BLOG_POSTS.find(p => p.id === id);
         if (!post) return;
+        const authorLabel = post.author ? (post.author.startsWith("Dr.") ? post.author : `Dr. ${post.author}`) : "Dr. Lyle Smith, DMD";
         body.innerHTML = `
           <span class="inline-block px-3 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] text-xs font-semibold mb-3">${post.category} &bull; ${post.readTime}</span>
           <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] leading-tight">${post.title}</h2>
-          <p class="text-xs text-stone-500 mt-1 mb-6">By Dr. Lyle Smith, DMD &bull; ${post.date}</p>
-          <div class="space-y-5 text-sm sm:text-base text-stone-700 leading-relaxed">
+          <p class="text-xs text-stone-500 mt-1 mb-6">By ${authorLabel} &bull; ${post.date}</p>
+          <div class="space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed">
             ${post.body.map(block => {
               if (typeof block === "string") {
                 return `<p>${block}</p>`;
+              }
+              if (block.heading) {
+                return `<h3 class="font-serif-display text-xl font-semibold text-[#1F352E] pt-3">${block.heading}</h3>`;
+              }
+              if (block.list) {
+                return `
+                  <ul class="space-y-3 rounded-2xl bg-[#FAF9F6] border border-stone-200/90 p-5">
+                    ${block.list.map(item => `
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#B48A3E] shrink-0"></span>
+                        <span><strong class="font-semibold text-[#1F352E]">${item.lead}</strong> ${item.text}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                `;
               }
               return `
                 <figure class="${block.maxWidth || "max-w-lg"} mx-auto my-6 rounded-2xl overflow-hidden bg-[#FAF9F6] border border-stone-200/90 shadow-xs">
@@ -854,6 +911,11 @@
               `;
             }).join("")}
           </div>
+          ${post.tags && post.tags.length ? `
+            <div class="mt-7 pt-5 border-t border-stone-200/80 flex flex-wrap gap-2">
+              ${post.tags.map(tag => `<span class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-medium">#${tag}</span>`).join("")}
+            </div>
+          ` : ""}
         `;
       } else {
         const item = TOOTHTORIALS.find(t => t.id === id);
