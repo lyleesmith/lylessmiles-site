@@ -532,6 +532,18 @@
 
     const TOOTHTORIALS = [
       {
+        id: "tt-welcome",
+        blogId: "welcome-to-toothtorials",
+        title: "Welcome to Toothtorials: Dentistry, Minus the Stress",
+        platform: "Quick Guide",
+        duration: "3 min read",
+        tag: "Start Here",
+        coverImage: "images/dr-lyle.jpg",
+        coverAlt: "Dr. Lyle Smith, DMD",
+        coverPosition: "object-[50%_7%]",
+        summary: "Toothtorials are bite-sized pieces of dental education built for real life—facts, common misconceptions, and plain-English answers to make your next dental visit easier and less stressful."
+      },
+      {
         id: "tt-1",
         title: "Why a Cracked Cusp Doesn't Always Mean a Root Canal",
         platform: "Instagram Reels",
@@ -778,10 +790,11 @@
 
     function renderHomePreview() {
       const grid = document.getElementById("homePreviewGrid");
+      const featuredTt = TOOTHTORIALS.find(t => t.blogId !== BLOG_POSTS[0].id) || TOOTHTORIALS[0];
       const items = [
-        { type: "Toothtorial", id: TOOTHTORIALS[0].id, title: TOOTHTORIALS[0].title, meta: TOOTHTORIALS[0].platform + " · " + TOOTHTORIALS[0].duration, desc: TOOTHTORIALS[0].summary },
-        { type: "Blog", id: BLOG_POSTS[0].id, title: BLOG_POSTS[0].title, meta: BLOG_POSTS[0].category + " · " + BLOG_POSTS[0].readTime, desc: BLOG_POSTS[0].excerpt },
-        { type: "Blog", id: BLOG_POSTS[1].id, title: BLOG_POSTS[1].title, meta: BLOG_POSTS[1].category + " · " + BLOG_POSTS[1].readTime, desc: BLOG_POSTS[1].excerpt }
+        { type: "Toothtorial", openType: featuredTt.blogId ? "blog" : "toothtorial", id: featuredTt.blogId || featuredTt.id, title: featuredTt.title, meta: featuredTt.platform + " · " + featuredTt.duration, desc: featuredTt.summary },
+        { type: "Blog", openType: "blog", id: BLOG_POSTS[0].id, title: BLOG_POSTS[0].title, meta: BLOG_POSTS[0].category + " · " + BLOG_POSTS[0].readTime, desc: BLOG_POSTS[0].excerpt },
+        { type: "Blog", openType: "blog", id: BLOG_POSTS[1].id, title: BLOG_POSTS[1].title, meta: BLOG_POSTS[1].category + " · " + BLOG_POSTS[1].readTime, desc: BLOG_POSTS[1].excerpt }
       ];
       grid.innerHTML = items.map(item => `
         <article class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
@@ -793,7 +806,7 @@
             <h3 class="font-serif-display text-lg font-semibold text-[#1F352E] leading-snug mb-2">${item.title}</h3>
             <p class="text-sm text-stone-600 leading-relaxed">${item.desc}</p>
           </div>
-          <button type="button" data-open-type="${item.type.toLowerCase()}" data-open-id="${item.id}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
+          <button type="button" data-open-type="${item.openType}" data-open-id="${item.id}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
             ${item.type === "Toothtorial" ? "Open Toothtorial" : "Read Article"} &rarr;
           </button>
         </article>
@@ -806,31 +819,53 @@
         ? TOOTHTORIALS
         : TOOTHTORIALS.filter(t => t.platform === ttFilter);
 
-      grid.innerHTML = filtered.map(t => `
+      grid.innerHTML = filtered.map(t => {
+        const openType = t.blogId ? "blog" : "toothtorial";
+        const openId = t.blogId || t.id;
+        return `
         <article class="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div class="h-40 bg-gradient-to-br from-[#1F352E] to-[#3A5F52] p-5 flex flex-col justify-between text-white relative">
-            <div class="flex items-center justify-between text-xs">
-              <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm font-medium">${t.platform}</span>
-              <span class="font-mono text-[#E6C98F]">${t.duration}</span>
+          ${t.coverImage ? `
+            <button type="button" data-open-type="${openType}" data-open-id="${openId}" class="relative h-40 w-full overflow-hidden bg-stone-100 text-left focus:outline-none group">
+              <img src="${t.coverImage}" alt="${t.coverAlt || t.title}" class="w-full h-full object-cover ${t.coverPosition || "object-center"} group-hover:scale-[1.03] transition-transform duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1F352E]/80 via-[#1F352E]/20 to-black/25 p-4 flex flex-col justify-between text-white">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="px-2.5 py-1 rounded-full bg-[#1F352E]/80 backdrop-blur-sm font-medium">${t.platform}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-black/45 font-mono text-[#E6C98F]">${t.duration}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-full bg-[#E6C98F] text-[#1F352E] flex items-center justify-center shadow-xs">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-xs text-white font-semibold">${t.tag}</span>
+                </div>
+              </div>
+            </button>
+          ` : `
+            <div class="h-40 bg-gradient-to-br from-[#1F352E] to-[#3A5F52] p-5 flex flex-col justify-between text-white relative">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm font-medium">${t.platform}</span>
+                <span class="font-mono text-[#E6C98F]">${t.duration}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-9 h-9 rounded-full bg-[#E6C98F] text-[#1F352E] flex items-center justify-center">
+                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                </span>
+                <span class="text-xs text-stone-200 font-medium">${t.tag}</span>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              <span class="w-9 h-9 rounded-full bg-[#E6C98F] text-[#1F352E] flex items-center justify-center">
-                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-              </span>
-              <span class="text-xs text-stone-200 font-medium">${t.tag}</span>
-            </div>
-          </div>
+          `}
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
               <h3 class="font-serif-display text-lg font-semibold text-[#1F352E] leading-snug mb-2">${t.title}</h3>
               <p class="text-sm text-stone-600 leading-relaxed">${t.summary}</p>
             </div>
-            <button type="button" data-open-type="toothtorial" data-open-id="${t.id}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
-              View Key Takeaways &rarr;
+            <button type="button" data-open-type="${openType}" data-open-id="${openId}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
+              ${t.blogId ? "Read Full Toothtorial" : "View Key Takeaways"} &rarr;
             </button>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
       lucide.createIcons();
     }
 
