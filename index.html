@@ -533,10 +533,12 @@
     const TOOTHTORIALS = [
       {
         id: "tt-welcome",
+        pinned: true,
         blogId: "welcome-to-toothtorials",
         title: "Welcome to Toothtorials: Dentistry, Minus the Stress",
         platform: "Quick Guide",
         duration: "3 min read",
+        isoDate: "2026-12-22",
         tag: "Start Here",
         coverImage: "images/dr-lyle.jpg",
         coverAlt: "Dr. Lyle Smith, DMD",
@@ -548,6 +550,7 @@
         title: "Toothtorial: Floss. Rinse. Brush. (And Don’t Rinse After!)",
         platform: "Quick Guide",
         duration: "2 min read",
+        isoDate: "2026-12-22",
         tag: "Daily Routine",
         stripImages: [
           { src: "images/toothtorial-step1-floss.jpg", alt: "Step 1: Floss" },
@@ -727,6 +730,7 @@
       },
       {
         id: "welcome-to-toothtorials",
+        pinned: true,
         slug: "welcome-to-toothtorials",
         title: "Welcome to Toothtorials: Dentistry, Minus the Stress",
         category: "Toothtorials",
@@ -778,6 +782,7 @@
         title: "Dentistry on my Mind and in my Blood",
         category: "Family",
         date: "April 21, 2020",
+        isoDate: "2020-04-21",
         readTime: "4 min read",
         coverImage: "images/nanny-and-poppy.webp",
         coverAlt: "Louis Fisher and Leah Singer walking together after WWII",
@@ -807,6 +812,7 @@
         title: "What is in a Smile?",
         category: "Esthetics",
         date: "April 19, 2020",
+        isoDate: "2020-04-19",
         readTime: "4 min read",
         coverImage: "images/smile-bright-white.webp",
         coverAlt: "Close-up of a bright smile",
@@ -836,6 +842,7 @@
         title: "What Does 'Conservative Dentistry' Actually Mean?",
         category: "Restorative",
         date: "December 2026",
+        isoDate: "2026-12-03",
         readTime: "4 min read",
         excerpt: "Why preserving healthy natural tooth structure is the gold standard—and how modern bonding and ceramics make it possible.",
         body: [
@@ -849,6 +856,7 @@
         title: "Digital Impressions & 3D Imaging: How Tech Improves Comfort",
         category: "Technology",
         date: "December 2026",
+        isoDate: "2026-12-02",
         readTime: "3 min read",
         excerpt: "From 3D CBCT scans to optical intraoral scanners, here is how modern dental technology makes visits faster and more predictable.",
         body: [
@@ -861,6 +869,7 @@
         title: "5 Everyday Habits That Quietly Wear Down Your Enamel",
         category: "Preventive",
         date: "December 2026",
+        isoDate: "2026-12-01",
         readTime: "3 min read",
         excerpt: "Small daily routines—from sparkling water timing to nighttime clenching—can add up over years. Here's how to protect your smile.",
         body: [
@@ -928,14 +937,27 @@
       `).join("");
     }
 
+    function getSortedPosts(list) {
+      return [...list].sort((a, b) => {
+        if (Boolean(a.pinned) !== Boolean(b.pinned)) {
+          return a.pinned ? -1 : 1;
+        }
+        const dateA = Date.parse(a.isoDate || a.date || "") || 0;
+        const dateB = Date.parse(b.isoDate || b.date || "") || 0;
+        return dateB - dateA;
+      });
+    }
+
     function renderHomePreview() {
       const grid = document.getElementById("homePreviewGrid");
-      const shownBlogIds = [BLOG_POSTS[0].id, BLOG_POSTS[1].id];
-      const featuredTt = TOOTHTORIALS.find(t => !shownBlogIds.includes(t.blogId)) || TOOTHTORIALS[0];
+      const sortedBlogs = getSortedPosts(BLOG_POSTS);
+      const sortedTts = getSortedPosts(TOOTHTORIALS);
+      const shownBlogIds = [sortedBlogs[0].id, sortedBlogs[1].id];
+      const featuredTt = sortedTts.find(t => !shownBlogIds.includes(t.blogId)) || sortedTts[0];
       const items = [
         { type: "Toothtorial", openType: featuredTt.blogId ? "blog" : "toothtorial", id: featuredTt.blogId || featuredTt.id, title: featuredTt.title, meta: featuredTt.platform + " · " + featuredTt.duration, desc: featuredTt.summary },
-        { type: "Blog", openType: "blog", id: BLOG_POSTS[0].id, title: BLOG_POSTS[0].title, meta: BLOG_POSTS[0].category + " · " + BLOG_POSTS[0].readTime, desc: BLOG_POSTS[0].excerpt },
-        { type: "Blog", openType: "blog", id: BLOG_POSTS[1].id, title: BLOG_POSTS[1].title, meta: BLOG_POSTS[1].category + " · " + BLOG_POSTS[1].readTime, desc: BLOG_POSTS[1].excerpt }
+        { type: "Blog", openType: "blog", id: sortedBlogs[0].id, title: sortedBlogs[0].title, meta: sortedBlogs[0].category + " · " + sortedBlogs[0].readTime, desc: sortedBlogs[0].excerpt },
+        { type: "Blog", openType: "blog", id: sortedBlogs[1].id, title: sortedBlogs[1].title, meta: sortedBlogs[1].category + " · " + sortedBlogs[1].readTime, desc: sortedBlogs[1].excerpt }
       ];
       grid.innerHTML = items.map(item => `
         <article class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
@@ -956,9 +978,10 @@
 
     function renderToothtorials() {
       const grid = document.getElementById("toothtorialsGrid");
+      const sorted = getSortedPosts(TOOTHTORIALS);
       const filtered = ttFilter === "all"
-        ? TOOTHTORIALS
-        : TOOTHTORIALS.filter(t => t.platform === ttFilter);
+        ? sorted
+        : sorted.filter(t => t.platform === ttFilter);
 
       grid.innerHTML = filtered.map(t => {
         const openType = t.blogId ? "blog" : "toothtorial";
@@ -1035,7 +1058,7 @@
       const empty = document.getElementById("blogEmpty");
       const q = blogQuery.trim().toLowerCase();
 
-      const filtered = BLOG_POSTS.filter(post => {
+      const filtered = getSortedPosts(BLOG_POSTS).filter(post => {
         const matchCat = blogCategory === "all" || post.category === blogCategory;
         const matchTags = (post.tags || []).some(tag => tag.toLowerCase().includes(q));
         const matchQ = !q || post.title.toLowerCase().includes(q) || post.excerpt.toLowerCase().includes(q) || post.category.toLowerCase().includes(q) || matchTags;
@@ -1059,7 +1082,10 @@
             ` : ""}
             <div class="p-6 pb-0">
               <div class="flex items-center justify-between text-xs mb-3">
-                <span class="px-2.5 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] font-semibold">${post.category}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] font-semibold">${post.category}</span>
+                  ${post.pinned ? `<span class="px-2.5 py-1 rounded-full bg-[#F8F1E3] text-[#8A6522] font-semibold">Start Here</span>` : ""}
+                </div>
                 <span class="text-stone-500">${post.readTime}</span>
               </div>
               <h3 class="font-serif-display text-xl font-semibold text-[#1F352E] leading-snug mb-2">${post.title}</h3>
