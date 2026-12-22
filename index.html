@@ -56,13 +56,13 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
         <!-- Brand -->
-        <a href="#home" data-nav="home" class="flex items-center gap-2.5 group">
+        <a href="#home" data-nav="home" class="flex items-center gap-3 group">
           <!-- Original Tooth Crown Logo -->
-          <div class="w-10 h-10 rounded-xl bg-white border border-stone-200/90 flex items-center justify-center shadow-xs group-hover:border-[#B48A3E] transition-colors p-1">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border border-stone-200/90 flex items-center justify-center shadow-xs group-hover:border-[#B48A3E] transition-colors p-1.5">
             <img src="images/tooth-crown-logo.png" alt="Lyle's Smiles tooth crown logo" class="w-full h-full object-contain" />
           </div>
           <div>
-            <span class="font-serif-display text-xl font-semibold tracking-tight text-[#1F352E] block leading-none">Lyle's Smiles</span>
+            <span class="font-serif-display text-xl sm:text-2xl font-semibold tracking-tight text-[#1F352E] block leading-none">Lyle's Smiles</span>
             <span class="text-[11px] uppercase tracking-widest text-stone-500 font-medium">Dr. Lyle Smith, DMD</span>
           </div>
         </a>
@@ -139,13 +139,25 @@
           </div>
 
           <div class="lg:col-span-6">
-            <div class="relative rounded-3xl overflow-hidden shadow-xl border border-stone-200/80 bg-white">
-              <img
-                src="images/hero-studio.jpg"
-                alt="Modern sunlit dental studio"
-                class="w-full h-auto object-cover aspect-[16/10]"
-              />
-              <div class="absolute bottom-4 left-4 right-4 bg-white/92 backdrop-blur-md rounded-2xl p-4 shadow-md border border-white/60 flex items-center justify-between gap-4">
+            <div class="relative rounded-3xl overflow-hidden shadow-xl border border-stone-200/80 bg-gradient-to-br from-white via-[#FAF9F6] to-[#F4EFE4] p-7 sm:p-10 flex flex-col items-center justify-between gap-7">
+              <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#F8F1E3]/80 blur-3xl"></div>
+              <div class="pointer-events-none absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-[#EBF1EE]/80 blur-3xl"></div>
+
+              <div class="relative z-10 flex flex-col items-center text-center pt-2">
+                <img
+                  src="images/tooth-crown-logo.png"
+                  alt="Lyle's Smiles tooth crown logo"
+                  class="w-44 sm:w-56 md:w-60 h-auto object-contain drop-shadow-sm"
+                />
+                <p class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] tracking-tight mt-4">
+                  Lyle's Smiles
+                </p>
+                <p class="text-xs uppercase tracking-[0.22em] text-[#8A6522] font-semibold mt-1">
+                  Dr. Lyle Smith, DMD
+                </p>
+              </div>
+
+              <div class="relative z-10 w-full bg-white/92 backdrop-blur-md rounded-2xl p-4 shadow-sm border border-stone-200/70 flex items-center justify-between gap-4">
                 <div>
                   <p class="text-xs font-semibold uppercase tracking-wider text-[#4A7365]">Greater Boston Suburbs</p>
                   <p class="text-sm font-semibold text-[#1F352E]">Comprehensive &amp; Conservative Dentistry</p>
