@@ -544,6 +544,45 @@
         summary: "Toothtorials are bite-sized pieces of dental education built for real life—facts, common misconceptions, and plain-English answers to make your next dental visit easier and less stressful."
       },
       {
+        id: "tt-floss-rinse-brush",
+        title: "Toothtorial: Floss. Rinse. Brush. (And Don’t Rinse After!)",
+        platform: "Quick Guide",
+        duration: "2 min read",
+        tag: "Daily Routine",
+        stripImages: [
+          { src: "images/toothtorial-step1-floss.jpg", alt: "Step 1: Floss" },
+          { src: "images/toothtorial-step2-rinse.jpg", alt: "Step 2: Rinse" },
+          { src: "images/toothtorial-step3-brush.jpg", alt: "Step 3: Brush — Spit, Don't Rinse!" }
+        ],
+        summary: "Want more protection from the exact same two minutes at the sink? Switch the order of your routine—it takes zero extra time.",
+        steps: [
+          {
+            heading: "Step 1: Floss",
+            image: "images/toothtorial-step1-floss.jpg",
+            alt: "Step 1: Floss",
+            html: "Clear out plaque and food debris between your teeth first so the mouthwash and fluoride toothpaste can actually reach those surfaces."
+          },
+          {
+            heading: "Step 2: Rinse",
+            image: "images/toothtorial-step2-rinse.jpg",
+            alt: "Step 2: Rinse",
+            html: "If you use mouthwash, do it <em>before</em> you brush. Good pH-balanced options like <strong class=\"font-semibold text-[#1F352E]\">TheraBreath</strong> and <strong class=\"font-semibold text-[#1F352E]\">CloSYS</strong> freshen things up without throwing off your mouth’s pH."
+          },
+          {
+            heading: "Step 3: Brush — Spit, Don’t Rinse!",
+            image: "images/toothtorial-step3-brush.jpg",
+            alt: "Step 3: Brush — Spit, Don't Rinse!",
+            html: "Brush last for two minutes with a fluoride toothpaste. Spit out the excess foam, and <strong class=\"font-semibold text-[#1F352E]\">skip the water rinse</strong> so that thin layer of fluoride stays on your teeth to keep working."
+          }
+        ],
+        relatedBlog: {
+          id: "hit-pause-on-the-rinse",
+          lead: "Want the full science breakdown?",
+          title: "Hit Pause on the Rinse: Why You Should Spit, Not Rinse, After Brushing",
+          note: "(featuring research from Lawson, 2025 and Mystikos et al., 2011)."
+        }
+      },
+      {
         id: "tt-1",
         title: "Why a Cracked Cusp Doesn't Always Mean a Root Canal",
         platform: "Instagram Reels",
@@ -585,6 +624,107 @@
     ];
 
     const BLOG_POSTS = [
+      {
+        id: "hit-pause-on-the-rinse",
+        slug: "hit-pause-on-the-rinse",
+        title: "Hit Pause on the Rinse: Why You Should Spit, Not Rinse, After Brushing",
+        category: "Preventive",
+        author: "Lyle Smith, DMD",
+        date: "December 22, 2026",
+        isoDate: "2026-12-22",
+        readTime: "4 min read",
+        coverImage: "images/blog-spit-dont-rinse-hero.jpg",
+        coverAlt: "Spit! Don't Rinse! arcade illustration",
+        coverPosition: "object-center",
+        heroImage: "images/blog-spit-dont-rinse-hero.jpg",
+        heroAlt: "Spit! Don't Rinse! arcade illustration",
+        tags: ["Preventive", "Fluoride", "Brushing", "Toothtorials", "Dental Tips"],
+        excerpt: "If you brush and immediately swish with water or mouthwash, you may be washing away the fluoride protection your teeth need most. Here is what the research says.",
+        body: [
+          "If you grew up brushing your teeth, grabbing a cup of water, swishing, and spitting it all out, you are not alone. Almost everyone does it on autopilot.",
+          { html: "Here is the catch: <strong class=\"font-semibold text-[#1F352E]\">that final rinse might be washing away the most important part of brushing.</strong>" },
+          "In this blog post, we are looking at one of the easiest, zero-cost upgrades you can make to your daily routine—keeping the fluoride on your teeth longer so it can actually do its job.",
+          {
+            callout: {
+              lead: "Want the quick visual guide?",
+              prefix: "Check out the companion step-by-step Toothtorial:",
+              linkText: "Toothtorial: Floss. Rinse. Brush. (And Don’t Rinse After!)",
+              openType: "toothtorial",
+              openId: "tt-floss-rinse-brush"
+            }
+          },
+          { heading: "What Toothpaste Actually Does After You Brush" },
+          { html: "Toothpaste isn’t just soap for your teeth. Once the toothbrush bristles sweep away plaque, the fluoride left behind needs time to interact with your enamel. As Dr. Nathaniel C. Lawson explains in <em>Compendium of Continuing Education in Dentistry</em> (2025), fluoride replaces hydroxyl groups in tooth enamel to create <strong class=\"font-semibold text-[#1F352E]\">fluorapatite</strong>—a more compact, less soluble crystal structure that resists acid attacks better than natural enamel [1]." },
+          "Think of brushing like applying a protective coating. If you spread sunscreen on your skin and immediately jump in the pool, you wash off the protection before it has a chance to work. Your teeth work the same way.",
+          { heading: "What the Research Says About Rinsing" },
+          { html: "Clinical studies back this up—especially when it comes to <strong class=\"font-semibold text-[#1F352E]\">mouthwash</strong>:" },
+          {
+            list: [
+              {
+                lead: "Rinsing after brushing drops your fluoride protection.",
+                html: "In a 2011 study published in the <em>Swedish Dental Journal</em>, Mystikos et al. examined how different post-brushing rinses affect salivary fluoride retention [2]. When you use a <strong class=\"font-semibold text-[#1F352E]\">non-fluoride mouthrinse after brushing with standard 1,000 ppm fluoride toothpaste</strong>, it washes away and lowers the fluoride staying on your teeth [1, 2]."
+              },
+              {
+                lead: "Even a fluoride rinse can backfire if you use Rx toothpaste.",
+                html: "If your dentist prescribed a high-strength <strong class=\"font-semibold text-[#1F352E]\">5,000 ppm fluoride toothpaste</strong>, following it up with a typical over-the-counter <strong class=\"font-semibold text-[#1F352E]\">230 ppm fluoride mouthrinse</strong> actually <em>reduces</em> the fluoride concentration left behind [1, 2]."
+              },
+              {
+                lead: "No extra boost from doubling up.",
+                html: "Cochrane review evidence cited by Lawson (2025) shows that while fluoride mouthrinse helps when used on its own, trials combining fluoridated toothpaste <em>and</em> mouthrinse showed <strong class=\"font-semibold text-[#1F352E]\">no additional cavity-prevention benefit</strong> when a fluoride toothpaste is already being used [1]."
+              }
+            ]
+          },
+          { html: "Because of this, Dr. Lawson recommends a simple flip: <strong class=\"font-semibold text-[#1F352E]\">if you want to use mouthwash, rinse <em>before</em> you brush</strong>, not after [1]." },
+          { heading: "Your Upgraded Routine (Takes Zero Extra Time)" },
+          "Here is the order I recommend for most patients:",
+          {
+            orderedList: [
+              { lead: "Floss first", html: "to clear plaque and food debris between teeth so the toothpaste can reach those surfaces." },
+              { lead: "Use mouthwash second", html: "if you like the fresh feeling or want to neutralize acid. Good pH-balanced options include <strong class=\"font-semibold text-[#1F352E]\">TheraBreath</strong> and <strong class=\"font-semibold text-[#1F352E]\">CloSYS</strong>, both of which are gentle on enamel and won’t drop the pH in your mouth." },
+              { lead: "Brush last", html: "for two minutes with a fluoride toothpaste." },
+              { lead: "Spit out the excess foam—and skip the water rinse.", html: "Let that thin layer of fluoride sit on your teeth and keep working." }
+            ]
+          },
+          {
+            note: "A quick note for kids: Safety always comes first with young brushers who might swallow toothpaste. For ages 6 months to 3 years, use a rice-grain smear; for ages 3 to 6, use a pea-sized amount, and always supervise [1]."
+          },
+          { heading: "The Bottom Line" },
+          "You are already putting in the two minutes to brush—don’t rinse away your reward at the finish line. Floss first, rinse second (if you use mouthwash), brush last, and just spit.",
+          {
+            callout: {
+              lead: "Ready to put it into practice?",
+              prefix: "Jump over to our quick visual guide:",
+              linkText: "Toothtorial: Floss. Rinse. Brush. (And Don’t Rinse After!)",
+              openType: "toothtorial",
+              openId: "tt-floss-rinse-brush"
+            }
+          },
+          {
+            references: [
+              {
+                text: "Lawson NC. Current Evidence for Caries Prevention and Enamel Remineralization. <em>Compend Contin Educ Dent.</em> 2025 Mar;46(3):128–134. PMID: 40049613.",
+                url: "https://pubmed.ncbi.nlm.nih.gov/40049613/"
+              },
+              {
+                text: "Mystikos C, Yoshino T, Ramberg P, Birkhed D. Effect of post-brushing mouthrinse solutions on salivary fluoride retention. <em>Swed Dent J.</em> 2011;35(1):17–24. PMID: 21591596.",
+                url: "https://pubmed.ncbi.nlm.nih.gov/21591596/"
+              },
+              {
+                text: "Lawson NC. The Benefits of Fluoride: Addressing Public Concern and Supporting Topical Use. <em>Compend Contin Educ Dent.</em> 2026 Mar;47(2):91–93. PMID: 41771164.",
+                url: "https://pubmed.ncbi.nlm.nih.gov/41771164/"
+              },
+              {
+                text: "Fluoride Kinetics in Saliva Following Toothbrushing (2024). <em>National Library of Medicine (PMC).</em>",
+                url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11382452/"
+              },
+              {
+                text: "An update of the evidence on factors that influence the impact of fluoride toothpaste on dental caries in New Zealand. <em>N Z Dent J.</em> 2022 Sep.",
+                url: "https://assets.nzda.org.nz/files/Archives/NZDJ_Articles/2022/September_2022/An_update_of_the_evidence_on_factors_that_influence_the_impact_of_fluoride_toothpaste_on_dental_caries_in_New_Zealand.pdf"
+              }
+            ]
+          }
+        ]
+      },
       {
         id: "welcome-to-toothtorials",
         slug: "welcome-to-toothtorials",
@@ -790,7 +930,8 @@
 
     function renderHomePreview() {
       const grid = document.getElementById("homePreviewGrid");
-      const featuredTt = TOOTHTORIALS.find(t => t.blogId !== BLOG_POSTS[0].id) || TOOTHTORIALS[0];
+      const shownBlogIds = [BLOG_POSTS[0].id, BLOG_POSTS[1].id];
+      const featuredTt = TOOTHTORIALS.find(t => !shownBlogIds.includes(t.blogId)) || TOOTHTORIALS[0];
       const items = [
         { type: "Toothtorial", openType: featuredTt.blogId ? "blog" : "toothtorial", id: featuredTt.blogId || featuredTt.id, title: featuredTt.title, meta: featuredTt.platform + " · " + featuredTt.duration, desc: featuredTt.summary },
         { type: "Blog", openType: "blog", id: BLOG_POSTS[0].id, title: BLOG_POSTS[0].title, meta: BLOG_POSTS[0].category + " · " + BLOG_POSTS[0].readTime, desc: BLOG_POSTS[0].excerpt },
@@ -824,7 +965,27 @@
         const openId = t.blogId || t.id;
         return `
         <article class="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-          ${t.coverImage ? `
+          ${t.stripImages ? `
+            <button type="button" data-open-type="${openType}" data-open-id="${openId}" class="relative h-40 w-full overflow-hidden bg-[#120b29] text-left focus:outline-none group">
+              <div class="grid grid-cols-3 h-full w-full gap-0.5 bg-[#120b29]">
+                ${t.stripImages.map(img => `
+                  <img src="${img.src}" alt="${img.alt}" class="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-300" />
+                `).join("")}
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/40 p-4 flex flex-col justify-between text-white">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="px-2.5 py-1 rounded-full bg-[#1F352E]/85 backdrop-blur-sm font-medium">${t.platform}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-black/60 font-mono text-[#E6C98F]">${t.duration}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-full bg-[#E6C98F] text-[#1F352E] flex items-center justify-center shadow-xs">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-xs text-white font-semibold">${t.tag} &bull; ${t.steps ? t.steps.length + " Steps" : ""}</span>
+                </div>
+              </div>
+            </button>
+          ` : t.coverImage ? `
             <button type="button" data-open-type="${openType}" data-open-id="${openId}" class="relative h-40 w-full overflow-hidden bg-stone-100 text-left focus:outline-none group">
               <img src="${t.coverImage}" alt="${t.coverAlt || t.title}" class="w-full h-full object-cover ${t.coverPosition || "object-center"} group-hover:scale-[1.03] transition-transform duration-300" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#1F352E]/80 via-[#1F352E]/20 to-black/25 p-4 flex flex-col justify-between text-white">
@@ -860,7 +1021,7 @@
               <p class="text-sm text-stone-600 leading-relaxed">${t.summary}</p>
             </div>
             <button type="button" data-open-type="${openType}" data-open-id="${openId}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
-              ${t.blogId ? "Read Full Toothtorial" : "View Key Takeaways"} &rarr;
+              ${t.blogId ? "Read Full Toothtorial" : t.steps ? "View Step-by-Step Guide" : "View Key Takeaways"} &rarr;
             </button>
           </div>
         </article>
@@ -924,6 +1085,11 @@
         if (!post) return;
         const authorLabel = post.author ? (post.author.startsWith("Dr.") ? post.author : `Dr. ${post.author}`) : "Dr. Lyle Smith, DMD";
         body.innerHTML = `
+          ${post.heroImage ? `
+            <div class="mb-6 -mt-1 rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs bg-[#120b29]">
+              <img src="${post.heroImage}" alt="${post.heroAlt || post.title}" class="w-full h-auto block" />
+            </div>
+          ` : ""}
           <span class="inline-block px-3 py-1 rounded-full bg-[#EBF1EE] text-[#1F352E] text-xs font-semibold mb-3">${post.category} &bull; ${post.readTime}</span>
           <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] leading-tight">${post.title}</h2>
           <p class="text-xs text-stone-500 mt-1 mb-6">By ${authorLabel} &bull; ${post.date}</p>
@@ -932,8 +1098,31 @@
               if (typeof block === "string") {
                 return `<p>${block}</p>`;
               }
+              if (block.html) {
+                return `<p>${block.html}</p>`;
+              }
               if (block.heading) {
                 return `<h3 class="font-serif-display text-xl font-semibold text-[#1F352E] pt-3">${block.heading}</h3>`;
+              }
+              if (block.callout) {
+                const c = block.callout;
+                return `
+                  <div class="rounded-2xl bg-[#EBF1EE]/80 border border-[#4A7365]/25 p-4 sm:p-5 text-sm">
+                    <p class="text-stone-700">
+                      <strong class="font-semibold text-[#1F352E]">${c.lead}</strong> ${c.prefix}
+                      <button type="button" data-open-type="${c.openType}" data-open-id="${c.openId}" class="text-[#1F352E] font-semibold underline decoration-[#B48A3E] underline-offset-4 hover:text-[#4A7365] text-left">
+                        ${c.linkText} &rarr;
+                      </button>
+                    </p>
+                  </div>
+                `;
+              }
+              if (block.note) {
+                return `
+                  <div class="rounded-2xl bg-[#F8F1E3]/70 border border-[#B48A3E]/30 p-4 text-xs sm:text-sm text-stone-700">
+                    ${block.note}
+                  </div>
+                `;
               }
               if (block.list) {
                 return `
@@ -941,10 +1130,37 @@
                     ${block.list.map(item => `
                       <li class="flex items-start gap-2.5">
                         <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#B48A3E] shrink-0"></span>
-                        <span><strong class="font-semibold text-[#1F352E]">${item.lead}</strong> ${item.text}</span>
+                        <span><strong class="font-semibold text-[#1F352E]">${item.lead}</strong> ${item.html || item.text}</span>
                       </li>
                     `).join("")}
                   </ul>
+                `;
+              }
+              if (block.orderedList) {
+                return `
+                  <ol class="space-y-3 rounded-2xl bg-[#FAF9F6] border border-stone-200/90 p-5">
+                    ${block.orderedList.map((item, idx) => `
+                      <li class="flex items-start gap-3">
+                        <span class="mt-0.5 w-6 h-6 rounded-full bg-[#1F352E] text-white text-xs font-semibold flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <span><strong class="font-semibold text-[#1F352E]">${item.lead}</strong> ${item.html || item.text}</span>
+                      </li>
+                    `).join("")}
+                  </ol>
+                `;
+              }
+              if (block.references) {
+                return `
+                  <section class="pt-5 mt-6 border-t border-stone-200/80">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-3">References</h3>
+                    <ol class="space-y-2 text-xs text-stone-600 list-decimal pl-5">
+                      ${block.references.map(ref => `
+                        <li class="leading-relaxed">
+                          ${ref.text}
+                          <a href="${ref.url}" target="_blank" rel="noopener noreferrer" class="text-[#4A7365] hover:text-[#1F352E] underline underline-offset-2 break-all">${ref.url}</a>
+                        </li>
+                      `).join("")}
+                    </ol>
+                  </section>
                 `;
               }
               return `
@@ -966,17 +1182,44 @@
         if (!item) return;
         body.innerHTML = `
           <span class="inline-block px-3 py-1 rounded-full bg-[#F8F1E3] text-[#8A6522] text-xs font-semibold mb-3">${item.platform} &bull; ${item.duration}</span>
-          <h2 class="font-serif-display text-2xl font-semibold text-[#1F352E] leading-tight mb-3">${item.title}</h2>
-          <p class="text-sm text-stone-600 leading-relaxed mb-5">${item.summary}</p>
-          <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200 p-5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4A7365] mb-3">Key Takeaways</p>
-            <ul class="space-y-2 text-sm text-stone-700 list-disc pl-5">
-              ${item.takeaways.map(k => `<li>${k}</li>`).join("")}
-            </ul>
-          </div>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] leading-tight mb-3">${item.title}</h2>
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">${item.summary}</p>
+          ${item.steps ? `
+            <div class="space-y-6">
+              ${item.steps.map(step => `
+                <section class="rounded-2xl bg-[#FAF9F6] border border-stone-200/90 p-5 sm:p-6 space-y-4">
+                  <h3 class="font-serif-display text-xl font-semibold text-[#1F352E]">${step.heading}</h3>
+                  <div class="max-w-md mx-auto rounded-xl overflow-hidden border border-stone-200/80 shadow-xs bg-[#120b29]">
+                    <img src="${step.image}" alt="${step.alt || step.heading}" class="w-full h-auto block" />
+                  </div>
+                  <p class="text-sm sm:text-base text-stone-700 leading-relaxed">${step.html || step.text}</p>
+                </section>
+              `).join("")}
+            </div>
+            ${item.relatedBlog ? `
+              <div class="mt-6 rounded-2xl bg-[#EBF1EE]/80 border border-[#4A7365]/25 p-4 sm:p-5 text-sm">
+                <p class="text-stone-700">
+                  <em class="font-medium text-[#1F352E]">${item.relatedBlog.lead}</em> Read our blog post:
+                  <button type="button" data-open-type="blog" data-open-id="${item.relatedBlog.id}" class="text-[#1F352E] font-semibold underline decoration-[#B48A3E] underline-offset-4 hover:text-[#4A7365] text-left">
+                    ${item.relatedBlog.title} &rarr;
+                  </button>
+                  <span class="text-stone-600">${item.relatedBlog.note || ""}</span>
+                </p>
+              </div>
+            ` : ""}
+          ` : `
+            <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200 p-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#4A7365] mb-3">Key Takeaways</p>
+              <ul class="space-y-2 text-sm text-stone-700 list-disc pl-5">
+                ${item.takeaways.map(k => `<li>${k}</li>`).join("")}
+              </ul>
+            </div>
+          `}
         `;
       }
 
+      const scrollBox = modal.querySelector(".overflow-y-auto");
+      if (scrollBox) scrollBox.scrollTop = 0;
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
