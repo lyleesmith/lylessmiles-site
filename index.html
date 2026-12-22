@@ -582,45 +582,6 @@
           title: "Hit Pause on the Rinse: Why You Should Spit, Not Rinse, After Brushing",
           note: "(featuring research from Lawson, 2025 and Mystikos et al., 2011)."
         }
-      },
-      {
-        id: "tt-1",
-        title: "Why a Cracked Cusp Doesn't Always Mean a Root Canal",
-        platform: "Instagram Reels",
-        duration: "0:48",
-        tag: "Restorative",
-        summary: "A quick visual breakdown of how conservative crown preparation protects a fractured molar cusp before bacteria reach the nerve.",
-        takeaways: [
-          "Early biting sensitivity is often the first sign of a hairline cusp fracture.",
-          "Digital scans let us design a precise, conservative restoration without goopy impressions.",
-          "Catching cracks early saves natural tooth structure."
-        ]
-      },
-      {
-        id: "tt-2",
-        title: "Electric vs. Manual Toothbrush: What Actually Matters",
-        platform: "TikTok",
-        duration: "0:55",
-        tag: "Preventive",
-        summary: "It's less about the price tag and more about pressure control, 2-minute pacing, and angling toward the gumline.",
-        takeaways: [
-          "Look for a built-in pressure sensor to protect enamel and gums.",
-          "Angle bristles 45 degrees toward the gumline rather than scrubbing flat.",
-          "Replace brush heads every 3 months—or sooner if bristles fray."
-        ]
-      },
-      {
-        id: "tt-3",
-        title: "What Happens During a Digital Crown Scan?",
-        platform: "Quick Guide",
-        duration: "2 min read",
-        tag: "Technology",
-        summary: "Say goodbye to messy putty trays—see how 3D intraoral scanning captures your bite in minutes with micron-level accuracy.",
-        takeaways: [
-          "Zero gag-inducing impression material.",
-          "Instant 3D model lets us verify fit and margins on screen.",
-          "Faster turnaround with fewer bite adjustments at delivery."
-        ]
       }
     ];
 
@@ -940,6 +901,16 @@
       const filtered = ttFilter === "all"
         ? sorted
         : sorted.filter(t => t.platform === ttFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="sm:col-span-2 lg:col-span-3 text-center py-12 px-6 bg-white rounded-2xl border border-stone-200/80 shadow-sm">
+            <p class="font-serif-display text-lg font-semibold text-[#1F352E]">More ${ttFilter} Toothtorials coming soon!</p>
+            <p class="text-sm text-stone-600 mt-1">In the meantime, check out our Quick Guides or follow <span class="font-semibold text-[#1F352E]">@dr.lyles.smiles</span> on Instagram.</p>
+          </div>
+        `;
+        return;
+      }
 
       grid.innerHTML = filtered.map(t => {
         const openType = t.blogId ? "blog" : "toothtorial";
