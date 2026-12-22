@@ -544,11 +544,54 @@
         summary: "Toothtorials are bite-sized pieces of dental education built for real life—facts, common misconceptions, and plain-English answers to make your next dental visit easier and less stressful."
       },
       {
+        id: "tt-cavities-ph-seltzers",
+        title: "Seltzers? Not So Fast.",
+        platform: "Quick Guide",
+        duration: "2 min read",
+        isoDate: "2026-12-22T16:00:00",
+        tag: "pH & Enamel",
+        coverImage: "images/cavities-ph-seltzers-hero.jpg",
+        coverAlt: "Teeth Heaven vs Hell arcade cartoon showing acid zone vs saliva shield",
+        coverPosition: "object-center",
+        heroImage: "images/cavities-ph-seltzers-hero.jpg",
+        heroAlt: "Teeth Heaven vs Hell arcade cartoon showing acid zone vs saliva shield",
+        summary: "Think zero sugar means zero cavities? Those bubbles are playing a sneaky pH game with your enamel.",
+        steps: [
+          {
+            heading: "1. Watch the 5.5 Line",
+            html: "When plaque pH drops below <strong class=\"font-semibold text-[#1F352E]\">5.5</strong>, enamel starts to break down. Bacteria eat sugar and <strong class=\"font-semibold text-[#1F352E]\">excrete</strong> (release as waste) acid—like firing a super soaker right at your teeth."
+          },
+          {
+            heading: "2. Bubbles = Acid",
+            html: "Seltzers get their fizz from <strong class=\"font-semibold text-[#1F352E]\">carbonic acid</strong>, which lowers the pH of your drink. Plain sparkling water can dip below 5.5, and flavored versions or sodas drop even lower."
+          },
+          {
+            mediaOnly: true,
+            image: "images/cavities-ph-seltzers.gif",
+            alt: "Animated Heaven vs Hell cartoon showing acid bouncing off the saliva shield"
+          },
+          {
+            heading: "3. Sip Less, Protect the Shield",
+            html: "Drinking a seltzer or coffee in a short window gives your saliva time to bounce back—balancing pH, adding minerals back, and strengthening your tooth’s force field. Nursing it all day keeps your defenses down."
+          },
+          {
+            heading: "4. Quick Ways to Stay in the Safe Zone",
+            html: "Chase acidic drinks with plain water, rinse before brushing with a pH-balanced option like <strong class=\"font-semibold text-[#1F352E]\">CloSYS</strong> or <strong class=\"font-semibold text-[#1F352E]\">TheraBreath</strong>, and try to <strong class=\"font-semibold text-[#1F352E]\">wait about 30 minutes after an acid attack before brushing</strong> so you aren’t scrubbing softened enamel. Then brush last—spit, don’t rinse!"
+          }
+        ],
+        relatedBlog: {
+          id: "cavities-ph-seltzers",
+          lead: "Want the full science breakdown and animation?",
+          title: "Heaven vs. Hell for Your Teeth: How Seltzers, Sugar, and pH Cause Cavities",
+          note: ""
+        }
+      },
+      {
         id: "tt-floss-rinse-brush",
         title: "Toothtorial: Floss. Rinse. Brush. (And Don’t Rinse After!)",
         platform: "Quick Guide",
         duration: "2 min read",
-        isoDate: "2026-12-22",
+        isoDate: "2026-12-22T14:00:00",
         tag: "Daily Routine",
         stripImages: [
           { src: "images/toothtorial-step1-floss.jpg", alt: "Step 1: Floss" },
@@ -605,6 +648,15 @@
         body: [
           { html: "Most people hear the word <em>cavities</em> and immediately think of one thing: candy. Sugar definitely plays a starring role—but there is a bigger plot twist happening right inside your mouth every time you take a sip of a seltzer, soda, or iced coffee." },
           { html: "<strong class=\"font-semibold text-[#1F352E]\">Cavities are really a pH game.</strong> When the pH in your mouth drops below <strong class=\"font-semibold text-[#1F352E]\">5.5</strong>, your tooth enamel crosses into the danger zone and starts to demineralize [1, 2]." },
+          {
+            callout: {
+              lead: "Want the quick 4-step summary?",
+              prefix: "Check out the companion Toothtorial:",
+              linkText: "Seltzers? Not So Fast.",
+              openType: "toothtorial",
+              openId: "tt-cavities-ph-seltzers"
+            }
+          },
           { heading: "Wait—How Does Sugar Actually Cause a Cavity?" },
           { html: "Sugar doesn’t melt your teeth by itself. Instead, cavity-causing bacteria living in plaque eat the sugars and fermentable carbs you consume and <strong class=\"font-semibold text-[#1F352E]\">excrete</strong> (release as waste) <strong class=\"font-semibold text-[#1F352E]\">acid</strong>—specifically lactic acid—directly onto your tooth surface, just like the bacteria in the illustration above firing a super soaker loaded with acid [1]." },
           "That acid quickly drops the local pH below 5.5 [1]. Once you’re below 5.5, minerals start dissolving out of your enamel. Give your mouth a break, and your saliva goes to work—balancing the pH back toward neutral (7.0), adding minerals back to rebuild your enamel, and strengthening that protective force field.",
@@ -1254,17 +1306,33 @@
           <span class="inline-block px-3 py-1 rounded-full bg-[#F8F1E3] text-[#8A6522] text-xs font-semibold mb-3">${item.platform} &bull; ${item.duration}</span>
           <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] leading-tight mb-3">${item.title}</h2>
           <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">${item.summary}</p>
+          ${item.heroImage ? `
+            <div class="mb-6 rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs bg-[#120b29]">
+              <img src="${item.heroImage}" alt="${item.heroAlt || item.title}" class="w-full h-auto block" />
+            </div>
+          ` : ""}
           ${item.steps ? `
-            <div class="space-y-6">
-              ${item.steps.map(step => `
-                <section class="rounded-2xl bg-[#FAF9F6] border border-stone-200/90 p-5 sm:p-6 space-y-4">
-                  <h3 class="font-serif-display text-xl font-semibold text-[#1F352E]">${step.heading}</h3>
-                  <div class="max-w-md mx-auto rounded-xl overflow-hidden border border-stone-200/80 shadow-xs bg-[#120b29]">
-                    <img src="${step.image}" alt="${step.alt || step.heading}" class="w-full h-auto block" />
-                  </div>
-                  <p class="text-sm sm:text-base text-stone-700 leading-relaxed">${step.html || step.text}</p>
-                </section>
-              `).join("")}
+            <div class="space-y-5">
+              ${item.steps.map(step => {
+                if (step.mediaOnly) {
+                  return `
+                    <div class="rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs bg-[#120b29]">
+                      <img src="${step.image}" alt="${step.alt || ""}" class="w-full h-auto block" />
+                    </div>
+                  `;
+                }
+                return `
+                  <section class="rounded-2xl bg-[#FAF9F6] border border-stone-200/90 p-5 sm:p-6 space-y-4">
+                    <h3 class="font-serif-display text-xl font-semibold text-[#1F352E]">${step.heading}</h3>
+                    ${step.image ? `
+                      <div class="max-w-md mx-auto rounded-xl overflow-hidden border border-stone-200/80 shadow-xs bg-[#120b29]">
+                        <img src="${step.image}" alt="${step.alt || step.heading}" class="w-full h-auto block" />
+                      </div>
+                    ` : ""}
+                    <p class="text-sm sm:text-base text-stone-700 leading-relaxed">${step.html || step.text}</p>
+                  </section>
+                `;
+              }).join("")}
             </div>
             ${item.relatedBlog ? `
               <div class="mt-6 rounded-2xl bg-[#EBF1EE]/80 border border-[#4A7365]/25 p-4 sm:p-5 text-sm">
