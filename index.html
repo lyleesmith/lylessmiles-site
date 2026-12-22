@@ -343,15 +343,15 @@
             </div>
           </div>
 
-          <!-- Headshot Drop-in Slot -->
+          <!-- Headshot -->
           <div class="md:col-span-5">
             <div class="rounded-3xl bg-white border border-stone-200 p-6 text-center shadow-sm">
-              <div class="aspect-[4/5] rounded-2xl bg-[#EBF1EE] border-2 border-dashed border-[#4A7365]/40 flex flex-col items-center justify-center p-6 text-center">
-                <div class="w-14 h-14 rounded-full bg-white text-[#1F352E] flex items-center justify-center shadow-sm mb-3">
-                  <i data-lucide="user-round" class="w-7 h-7"></i>
-                </div>
-                <p class="text-sm font-semibold text-[#1F352E]">Dr. Lyle Headshot Slot</p>
-                <p class="text-xs text-stone-500 mt-1">Drop your photo into your GitHub repo (`images/dr-lyle.jpg`) and swap it in Antigravity.</p>
+              <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-stone-100 border border-stone-200/80 shadow-xs">
+                <img
+                  src="images/dr-lyle.jpg"
+                  alt="Dr. Lyle Smith, DMD"
+                  class="w-full h-full object-cover object-top"
+                />
               </div>
               <div class="mt-4 flex flex-wrap justify-center gap-1.5">
                 <span class="px-2.5 py-1 rounded-full bg-[#F8F1E3] text-[#8A6522] text-xs font-semibold">Boston Mag Top Dentist '18–'26</span>
@@ -582,12 +582,21 @@
         date: "December 22, 2026",
         isoDate: "2026-12-22",
         readTime: "3 min read",
+        coverImage: "images/dr-lyle.jpg",
+        coverAlt: "Dr. Lyle Smith, DMD",
+        coverPosition: "object-[50%_7%]",
         tags: ["Toothtorials", "Patient Education", "Dental Tips", "Misconceptions"],
         excerpt: "Toothtorials are bite-sized pieces of dental education built for real life—facts, common misconceptions, and plain-English answers to make your next dental visit easier and less stressful.",
         body: [
           "Going to the dentist shouldn't feel like sitting through a pop quiz you didn't study for.",
           "Most of the anxiety people feel in the dental chair comes from the unknown—hearing unfamiliar terms, getting surprised by a recommendation, or trying to sort through conflicting advice online. When you actually understand what's happening in your mouth and why your dentist recommends certain things, the whole experience gets a lot easier.",
           "That's why I started Toothtorials.",
+          {
+            image: "images/dr-lyle.jpg",
+            alt: "Dr. Lyle Smith, DMD",
+            caption: "Dr. Lyle Smith, DMD — Lyle's Smiles",
+            maxWidth: "max-w-xs"
+          },
           { heading: "What Toothtorials Are" },
           "Toothtorials are bite-sized pieces of dental education built for real life—not dental school textbooks. Each post breaks down one topic at a time in plain English so you can walk into your next appointment feeling informed, prepared, and way less stressed.",
           { heading: "What You'll Find Here" },
