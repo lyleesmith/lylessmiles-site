@@ -275,26 +275,24 @@
         </div>
       </div>
 
-      <!-- Subscribe Section -->
+      <!-- Social Follow Section -->
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="bg-[#1F352E] text-white rounded-3xl p-8 sm:p-10 text-center shadow-lg">
-          <p class="text-xs font-semibold uppercase tracking-widest text-[#E6C98F]">Stay in the Loop</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#E6C98F]">Follow Along</p>
           <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold mt-2">New Toothtorials &amp; Dental Tips</h2>
           <p class="text-sm text-stone-300 mt-2 max-w-md mx-auto">
-            Get notified when new blog posts, short-form videos, and practical oral health guides go live.
+            Follow <span class="text-white font-semibold">@dr.lyles.smiles</span> for quick dental education, myth-busting tips, and new Toothtorials.
           </p>
-          <form id="subscribeForm" class="mt-6 flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input
-              id="subscribeEmail"
-              type="email"
-              required
-              placeholder="Enter your email address"
-              class="flex-1 px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#E6C98F]"
-            />
-            <button type="submit" class="px-6 py-3 rounded-full bg-[#E6C98F] text-[#1F352E] font-semibold text-sm hover:bg-[#f0d8a8] transition-colors shrink-0">
-              Sign Up
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" data-social="instagram" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E6C98F] text-[#1F352E] font-semibold text-sm hover:bg-[#f0d8a8] transition-colors shadow-sm">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              Follow on Instagram
             </button>
-          </form>
+            <button type="button" data-social="tiktok" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 text-white border border-white/25 font-semibold text-sm hover:bg-white/20 transition-colors">
+              <i data-lucide="clapperboard" class="w-4 h-4"></i>
+              Follow on TikTok
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1435,15 +1433,6 @@
     document.getElementById("blogSearchInput").addEventListener("input", (e) => {
       blogQuery = e.target.value;
       renderBlog();
-    });
-
-    document.getElementById("subscribeForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("subscribeEmail");
-      if (input.value.trim()) {
-        showToast("Thanks for subscribing to Lyle's Smiles!");
-        input.value = "";
-      }
     });
 
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
