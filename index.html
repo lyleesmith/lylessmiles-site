@@ -545,38 +545,16 @@
         id: "tt-cavities-ph-seltzers",
         title: "Seltzers? Not So Fast.",
         platform: "Quick Guide",
-        duration: "2 min read",
+        duration: "1 min read",
         isoDate: "2026-12-22T16:00:00",
-        tag: "pH & Enamel",
-        coverImage: "images/cavities-ph-seltzers-hero.jpg",
-        coverAlt: "Teeth Heaven vs Hell arcade cartoon showing acid zone vs saliva shield",
-        coverPosition: "object-center",
-        heroImage: "images/cavities-ph-seltzers-hero.jpg",
-        heroAlt: "Teeth Heaven vs Hell arcade cartoon showing acid zone vs saliva shield",
-        summary: "Think zero sugar means zero cavities? Those bubbles are playing a sneaky pH game with your enamel.",
-        steps: [
-          {
-            heading: "1. Watch the 5.5 Line",
-            html: "When plaque pH drops below <strong class=\"font-semibold text-[#1F352E]\">5.5</strong>, enamel starts to break down. Bacteria eat sugar and <strong class=\"font-semibold text-[#1F352E]\">excrete</strong> (release as waste) acid—like firing a super soaker right at your teeth."
-          },
-          {
-            heading: "2. Bubbles = Acid",
-            html: "Seltzers get their fizz from <strong class=\"font-semibold text-[#1F352E]\">carbonic acid</strong>, which lowers the pH of your drink. Plain sparkling water can dip below 5.5, and flavored versions or sodas drop even lower."
-          },
-          {
-            mediaOnly: true,
-            image: "images/cavities-ph-seltzers.gif",
-            alt: "Animated Heaven vs Hell cartoon showing acid bouncing off the saliva shield"
-          },
-          {
-            heading: "3. Sip Less, Protect the Shield",
-            html: "Drinking a seltzer or coffee in a short window gives your saliva time to bounce back—balancing pH, adding minerals back, and strengthening your tooth’s force field. Nursing it all day keeps your defenses down."
-          },
-          {
-            heading: "4. Quick Ways to Stay in the Safe Zone",
-            html: "Chase acidic drinks with plain water, rinse before brushing with a pH-balanced option like <strong class=\"font-semibold text-[#1F352E]\">CloSYS</strong> or <strong class=\"font-semibold text-[#1F352E]\">TheraBreath</strong>, and try to <strong class=\"font-semibold text-[#1F352E]\">wait about 30 minutes after an acid attack before brushing</strong> so you aren’t scrubbing softened enamel. Then brush last—spit, don’t rinse!"
-          }
-        ],
+        tag: "6-Pane Comic",
+        ctaLabel: "View 6-Pane Cartoon",
+        coverImage: "Acid%20Attack%20Toothtorial/All.jpeg",
+        coverAlt: "6-pane cartoon: The Water Myth, The pH Drop, Bacteria Move In, Still Okay to Enjoy, Drink Smarter, Stay Above pH 5.5",
+        coverPosition: "object-[50%_12%]",
+        heroImage: "Acid%20Attack%20Toothtorial/All.jpeg",
+        heroAlt: "6-pane cartoon: The Water Myth, The pH Drop, Bacteria Move In, Still Okay to Enjoy, Drink Smarter, Stay Above pH 5.5",
+        summary: "Think sugar-free seltzer is just like water? See how acidic drinks drop oral pH below 5.5—and how to still enjoy them safely.",
         relatedBlog: {
           id: "cavities-ph-seltzers",
           lead: "Want the full science breakdown and animation?",
@@ -628,7 +606,7 @@
           { html: "<strong class=\"font-semibold text-[#1F352E]\">Cavities are really a pH game.</strong> When the pH in your mouth drops below <strong class=\"font-semibold text-[#1F352E]\">5.5</strong>, your tooth enamel crosses into the danger zone and starts to demineralize [1, 2]." },
           {
             callout: {
-              lead: "Want the quick 4-step summary?",
+              lead: "Want the quick cartoon summary?",
               prefix: "Check out the companion Toothtorial:",
               linkText: "Seltzers? Not So Fast.",
               openType: "toothtorial",
@@ -1097,7 +1075,7 @@
               <p class="text-sm text-stone-600 leading-relaxed">${t.summary}</p>
             </div>
             <button type="button" data-open-type="${openType}" data-open-id="${openId}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
-              ${t.blogId ? "Read Full Toothtorial" : t.steps ? "View Step-by-Step Guide" : t.heroImage ? "View 4-Step Cartoon" : "View Key Takeaways"} &rarr;
+              ${t.ctaLabel ? t.ctaLabel : t.blogId ? "Read Full Toothtorial" : t.steps ? "View Step-by-Step Guide" : t.heroImage ? "View 4-Step Cartoon" : "View Key Takeaways"} &rarr;
             </button>
           </div>
         </article>
