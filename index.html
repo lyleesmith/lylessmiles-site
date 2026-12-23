@@ -586,37 +586,17 @@
       },
       {
         id: "tt-floss-rinse-brush",
-        title: "Toothtorial: Floss. Rinse. Brush. (And Don’t Rinse After!)",
+        title: "Spit, Don’t Rinse!",
         platform: "Quick Guide",
-        duration: "2 min read",
+        duration: "1 min read",
         isoDate: "2026-12-22T14:00:00",
-        tag: "Daily Routine",
-        stripImages: [
-          { src: "images/toothtorial-step1-floss.jpg", alt: "Step 1: Floss" },
-          { src: "images/toothtorial-step2-rinse.jpg", alt: "Step 2: Rinse" },
-          { src: "images/toothtorial-step3-brush.jpg", alt: "Step 3: Brush — Spit, Don't Rinse!" }
-        ],
-        summary: "Want more protection from the exact same two minutes at the sink? Switch the order of your routine—it takes zero extra time.",
-        steps: [
-          {
-            heading: "Step 1: Floss",
-            image: "images/toothtorial-step1-floss.jpg",
-            alt: "Step 1: Floss",
-            html: "Clear out plaque and food debris between your teeth first so the mouthwash and fluoride toothpaste can actually reach those surfaces."
-          },
-          {
-            heading: "Step 2: Rinse",
-            image: "images/toothtorial-step2-rinse.jpg",
-            alt: "Step 2: Rinse",
-            html: "If you use mouthwash, do it <em>before</em> you brush. Good pH-balanced options like <strong class=\"font-semibold text-[#1F352E]\">TheraBreath</strong> and <strong class=\"font-semibold text-[#1F352E]\">CloSYS</strong> freshen things up without throwing off your mouth’s pH."
-          },
-          {
-            heading: "Step 3: Brush — Spit, Don’t Rinse!",
-            image: "images/toothtorial-step3-brush.jpg",
-            alt: "Step 3: Brush — Spit, Don't Rinse!",
-            html: "Brush last for two minutes with a fluoride toothpaste. Spit out the excess foam, and <strong class=\"font-semibold text-[#1F352E]\">skip the water rinse</strong> so that thin layer of fluoride stays on your teeth to keep working."
-          }
-        ],
+        tag: "4-Step Routine",
+        coverImage: "images/toothtorial-spit-dont-rinse.jpg",
+        coverAlt: "4-step comic: 1. Floss First, 2. Rinse Second, 3. Brush Last, 4. Spit, Don't Rinse",
+        coverPosition: "object-[50%_18%]",
+        heroImage: "images/toothtorial-spit-dont-rinse.jpg",
+        heroAlt: "4-step comic: 1. Floss First, 2. Rinse Second, 3. Brush Last, 4. Spit, Don't Rinse",
+        summary: "Floss first, rinse second, brush last—and skip the final water rinse so fluoride stays on your teeth.",
         relatedBlog: {
           id: "hit-pause-on-the-rinse",
           lead: "Want the full science breakdown?",
@@ -754,7 +734,7 @@
             callout: {
               lead: "Want the quick visual guide?",
               prefix: "Check out the companion step-by-step Toothtorial:",
-              linkText: "Toothtorial: Floss. Rinse. Brush. (And Don’t Rinse After!)",
+              linkText: "Spit, Don’t Rinse!",
               openType: "toothtorial",
               openId: "tt-floss-rinse-brush"
             }
@@ -800,7 +780,7 @@
             callout: {
               lead: "Ready to put it into practice?",
               prefix: "Jump over to our quick visual guide:",
-              linkText: "Toothtorial: Floss. Rinse. Brush. (And Don’t Rinse After!)",
+              linkText: "Spit, Don’t Rinse!",
               openType: "toothtorial",
               openId: "tt-floss-rinse-brush"
             }
@@ -1117,7 +1097,7 @@
               <p class="text-sm text-stone-600 leading-relaxed">${t.summary}</p>
             </div>
             <button type="button" data-open-type="${openType}" data-open-id="${openId}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F352E] hover:text-[#4A7365]">
-              ${t.blogId ? "Read Full Toothtorial" : t.steps ? "View Step-by-Step Guide" : "View Key Takeaways"} &rarr;
+              ${t.blogId ? "Read Full Toothtorial" : t.steps ? "View Step-by-Step Guide" : t.heroImage ? "View 4-Step Cartoon" : "View Key Takeaways"} &rarr;
             </button>
           </div>
         </article>
@@ -1305,7 +1285,7 @@
           <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1F352E] leading-tight mb-3">${item.title}</h2>
           <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">${item.summary}</p>
           ${item.heroImage ? `
-            <div class="mb-6 rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs bg-[#120b29]">
+            <div class="mb-6 rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs bg-white">
               <img src="${item.heroImage}" alt="${item.heroAlt || item.title}" class="w-full h-auto block" />
             </div>
           ` : ""}
@@ -1332,25 +1312,25 @@
                 `;
               }).join("")}
             </div>
-            ${item.relatedBlog ? `
-              <div class="mt-6 rounded-2xl bg-[#EBF1EE]/80 border border-[#4A7365]/25 p-4 sm:p-5 text-sm">
-                <p class="text-stone-700">
-                  <em class="font-medium text-[#1F352E]">${item.relatedBlog.lead}</em> Read our blog post:
-                  <button type="button" data-open-type="blog" data-open-id="${item.relatedBlog.id}" class="text-[#1F352E] font-semibold underline decoration-[#B48A3E] underline-offset-4 hover:text-[#4A7365] text-left">
-                    ${item.relatedBlog.title} &rarr;
-                  </button>
-                  <span class="text-stone-600">${item.relatedBlog.note || ""}</span>
-                </p>
-              </div>
-            ` : ""}
-          ` : `
+          ` : item.takeaways && item.takeaways.length ? `
             <div class="rounded-2xl bg-[#FAF9F6] border border-stone-200 p-5">
               <p class="text-xs font-semibold uppercase tracking-wider text-[#4A7365] mb-3">Key Takeaways</p>
               <ul class="space-y-2 text-sm text-stone-700 list-disc pl-5">
                 ${item.takeaways.map(k => `<li>${k}</li>`).join("")}
               </ul>
             </div>
-          `}
+          ` : ""}
+          ${item.relatedBlog ? `
+            <div class="mt-6 rounded-2xl bg-[#EBF1EE]/80 border border-[#4A7365]/25 p-4 sm:p-5 text-sm">
+              <p class="text-stone-700">
+                <em class="font-medium text-[#1F352E]">${item.relatedBlog.lead}</em> Read our blog post:
+                <button type="button" data-open-type="blog" data-open-id="${item.relatedBlog.id}" class="text-[#1F352E] font-semibold underline decoration-[#B48A3E] underline-offset-4 hover:text-[#4A7365] text-left">
+                  ${item.relatedBlog.title} &rarr;
+                </button>
+                <span class="text-stone-600">${item.relatedBlog.note || ""}</span>
+              </p>
+            </div>
+          ` : ""}
         `;
       }
 
